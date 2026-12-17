@@ -11,7 +11,7 @@ const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/services');
 
 const service = await findPublicServiceBySlug(env.DB, slug);
-if (!service) return Astro.redirect('/404');
+if (!service) return Astro.rewrite('/404');
 
 const femalePrice = service.prices.find(
   (p) => p.pricingCategory === 'female' && p.device === 'rado' && p.amount > 0,
