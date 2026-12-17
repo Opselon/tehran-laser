@@ -11,7 +11,7 @@ try {
 } catch (e) {
   console.error('blog module gate read failed:', e);
 }
-if (!blogEnabled) return Astro.redirect('/', 307);
+if (!blogEnabled) return Astro.rewrite('/404');
 import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { createArticleSchema, createBreadcrumbSchema } from '../../lib/seo';
 import Icon from '../../components/ui/Icon.astro';
@@ -21,7 +21,7 @@ const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/blog');
 
 const post = await findPublicBlogPostBySlug(env.DB, slug);
-if (!post) return Astro.redirect('/404');
+if (!post) return Astro.rewrite('/404');
 
 /**
  * The public image CSP is `img-src 'self' data: blob:`, so an off-site cover
