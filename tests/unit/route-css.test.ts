@@ -166,6 +166,7 @@ describe('deferred CSS partition (wave 3)', () => {
         `public${manifest.deferred[route as keyof typeof manifest.deferred]}`,
         'utf8',
       );
+      expect(deferred, `${route}: footer`).toContain('.site-footer');
       expect(deferred, `${route}: drawer panel`).toContain('.mobile-drawer');
       expect(deferred, `${route}: basket panel`).toContain('.basket-drawer');
       expect(deferred, `${route}: hover`).toContain(':hover');

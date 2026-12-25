@@ -465,7 +465,15 @@ function isDeferredSelector(selector) {
   return selectorClasses(selector).some(
     (cls) =>
       /^(mobile-drawer|basket-drawer|drawer|basket-scrim)$/.test(cls) ||
-      (/^(drawer|basket)-/.test(cls) && !/^basket-(fab|count)/.test(cls)),
+      (/^(drawer|basket)-/.test(cls) && !/^basket-(fab|count)/.test(cls)) ||
+      /* Footer sits below the fold on every public page (and is
+         content-visibility:auto); the loader's IntersectionObserver
+         fetches the deferred sheet 800px before it scrolls in, and
+         beforeprint covers printing. PWA chip is hidden until the
+         install prompt fires. */
+      cls === 'site-footer' ||
+      cls.startsWith('footer-') ||
+      cls.startsWith('pwa-'),
   );
 }
 

@@ -380,6 +380,7 @@ const moduleCssLinks: ModuleCssKey[] = [
           window.addEventListener(event, load, { once: true, passive: true, capture: true });
         });
         if (window.location.hash) load();
+        window.addEventListener('beforeprint', load);
         document.addEventListener('DOMContentLoaded', function () {
           if (!('IntersectionObserver' in window)) return;
           const io = new IntersectionObserver(
@@ -395,9 +396,11 @@ const moduleCssLinks: ModuleCssKey[] = [
             },
             { rootMargin: '800px' },
           );
-          document.querySelectorAll('main > section:nth-of-type(n+4)').forEach(function (section) {
-            io.observe(section);
-          });
+          document
+            .querySelectorAll('main > section:nth-of-type(n+4), footer.site-footer')
+            .forEach(function (section) {
+              io.observe(section);
+            });
         });
       })();
     </script>
