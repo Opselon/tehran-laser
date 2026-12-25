@@ -1502,7 +1502,9 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                     : 'استعلام قیمت';
                   return (
                     <tr>
-                      <td class="td-service"><a href={`/services/${service.slug}`}>{service.name}</a></td>
+                      <td class="td-service">
+                        <a href={`/services/${service.slug}`}>{service.name}</a>
+                      </td>
                       <td class="td-price">
                         <span
                           class="price-highlight"
@@ -1526,7 +1528,9 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                 })}
                 {mensOnlyRows.map((row) => (
                   <tr>
-                    <td class="td-service"><a href={`/services/${row.slug}`}>{row.name}</a></td>
+                    <td class="td-service">
+                      <a href={`/services/${row.slug}`}>{row.name}</a>
+                    </td>
                     <td class="td-price">
                       <span
                         class="price-highlight"
