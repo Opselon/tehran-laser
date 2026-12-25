@@ -15,6 +15,8 @@ if (!blogEnabled) return Astro.rewrite('/404');
 import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { createArticleSchema, createBreadcrumbSchema } from '../../lib/seo';
 import Icon from '../../components/ui/Icon.astro';
+import CoverPicture from '../../components/public/CoverPicture.astro';
+import { coverVariants } from '../../lib/content/blog-presenter';
 import '../../styles/blog-slug.css';
 
 const { slug } = Astro.params;
@@ -152,6 +154,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 ]);
 
 const blogJsonLdArray = [articleJsonLd, breadcrumbJsonLd];
+const coverDims = coverVariants(articleCover);
 ---
 
 <PublicLayout
@@ -160,6 +163,11 @@ const blogJsonLdArray = [articleJsonLd, breadcrumbJsonLd];
   canonicalUrl={post.seo.canonicalUrl || `/blog/${post.slug}`}
   ogType="article"
   ogImage={post.coverImage ?? undefined}
+  ogImageWidth={coverDims?.width}
+  ogImageHeight={coverDims?.height}
+  articlePublishedTime={post.publishedAt || undefined}
+  articleAuthor={post.author || undefined}
+  articleSection="مجله تخصصی لیزر"
   jsonLd={blogJsonLdArray}
   theme="dark"
   bodyClass="blog-article-obsidian"
@@ -229,14 +237,13 @@ const blogJsonLdArray = [articleJsonLd, breadcrumbJsonLd];
         <article class="article-main-col">
           {articleCover && (
             <div class="article-cover-wrap" id="articleCoverWrap">
-              <img
-                src={articleCover}
+              <CoverPicture
+                cover={articleCover}
                 alt={`تصویر شاخص مقاله ${post.title}`}
                 class="article-cover-img"
-                width="1200"
-                height="675"
+                sizes="(max-width: 900px) 92vw, 860px"
                 loading="eager"
-                decoding="async"
+                fetchpriority="high"
                 onerror="this.style.display='none';document.getElementById('articleCoverWrap').classList.add('cover-fallback')"
               />
               <div class="article-cover-shade"></div>
@@ -370,14 +377,12 @@ const blogJsonLdArray = [articleJsonLd, breadcrumbJsonLd];
               <a href={`/blog/${rp.slug}`} class="related-card">
                 {cspSafeCover(rp.coverImage) ? (
                   <div class="related-img-wrap">
-                    <img
-                      src={cspSafeCover(rp.coverImage)}
+                    <CoverPicture
+                      cover={cspSafeCover(rp.coverImage)!}
                       alt={`تصویر شاخص مقاله ${rp.title}`}
                       class="related-img"
-                      width="600"
-                      height="338"
+                      sizes="(max-width: 767px) 92vw, 33vw"
                       loading="lazy"
-                      decoding="async"
                     />
                   </div>
                 ) : (

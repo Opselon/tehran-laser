@@ -75,6 +75,15 @@ export function isEdgeCacheable(request: Request, pathname: string): boolean {
   if (request.method !== 'GET') return false;
   if (pathname.startsWith('/admin')) return false;
   const isApi = pathname.startsWith('/api');
+  if (!isApi) {
+    /* HTML query variants: marketing params (?utm_…) would mint unpurgeable
+       cache keys for byte-identical renders, so only the canonical form and
+       the booking preselect params (which change the render) are shared. */
+    const params = [...new URL(request.url).searchParams.keys()];
+    const allowed =
+      pathname === '/booking' ? new Set(['service', 'device', 'category']) : new Set<string>();
+    if (params.some((key) => !allowed.has(key))) return false;
+  }
   if (isApi) {
     // Only the JSON allowlist above is ever shared; everything else (health,
     // availability, mutations, admin) still goes straight to its handler.

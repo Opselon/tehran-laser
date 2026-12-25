@@ -454,9 +454,9 @@ export function BookingWizard({
           <div className="step-content">
             <div className="step-header-with-actions">
               <div>
-                <h3 className="step-heading" ref={headingRef} tabIndex={-1}>
+                <h2 className="step-heading" ref={headingRef} tabIndex={-1}>
                   مرحله اول: انتخاب نواحی و بخش مراجعین
-                </h3>
+                </h2>
                 <p className="step-desc">
                   ابتدا بخش پذیرش را مشخص کنید، سپس نواحی مورد نظر را انتخاب فرمایید:
                 </p>
@@ -767,9 +767,9 @@ export function BookingWizard({
 
         {step === 2 && (
           <div className="step-content">
-            <h3 className="step-heading" ref={step === 2 ? headingRef : undefined} tabIndex={-1}>
+            <h2 className="step-heading" ref={step === 2 ? headingRef : undefined} tabIndex={-1}>
               مرحله دوم: انتخاب تاریخ و ساعت
-            </h3>
+            </h2>
             <p className="step-desc">
               روز و ساعت مراجعه را از تقویم و ساعت‌های آزاد زیر انتخاب فرمایید:
             </p>
@@ -862,9 +862,9 @@ export function BookingWizard({
 
         {step === 3 && (
           <div className="step-content">
-            <h3 className="step-heading" ref={step === 3 ? headingRef : undefined} tabIndex={-1}>
+            <h2 className="step-heading" ref={step === 3 ? headingRef : undefined} tabIndex={-1}>
               مرحله سوم: مشخصات مراجع
-            </h3>
+            </h2>
             <p className="step-desc">
               جهت ثبت نوبت و ارسال پیامک هماهنگی، اطلاعات زیر را وارد نمایید:
             </p>
@@ -981,9 +981,9 @@ export function BookingWizard({
 
         {step === 4 && (
           <div className="step-content">
-            <h3 className="step-heading" ref={step === 4 ? headingRef : undefined} tabIndex={-1}>
+            <h2 className="step-heading" ref={step === 4 ? headingRef : undefined} tabIndex={-1}>
               مرحله چهارم: پیش‌فاکتور و تأیید نهایی
-            </h3>
+            </h2>
             <p className="step-desc">اطلاعات نوبت را بازبینی و با فشردن دکمه زیر نهایی فرمایید:</p>
 
             <div className="summary-invoice-card">

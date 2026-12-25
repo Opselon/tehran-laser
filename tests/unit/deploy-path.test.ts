@@ -1,19 +1,36 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// Single deploy path (Himura parity): Cloudflare Workers Builds deploys on
-// push to main (D1 migrations, then `cf deploy --prebuilt --force`).
-// GitHub Actions is CI only; a second deploy workflow would race Builds.
-describe('single deploy path', () => {
-  it('has no GitHub deploy or manual-migrate workflow', () => {
+// Single deploy path, everything on Cloudflare (owner decision 2026-12-25).
+// Cloudflare Workers Builds runs the full gate suite as its build command
+// (`npm run ci:verify`: lint, format, audit, typecheck, tests, build) and
+// only then the deploy command (D1 migrations, then `cf deploy --prebuilt
+// --force`). A red gate means no deploy and the previous version stays
+// live — fail-closed. There is deliberately NO GitHub Actions workflow:
+// no GitHub minutes, no second test path racing Builds. Branch pushes get
+// the same ci:verify via Workers Builds Previews before merge.
+describe('single deploy path (all-Cloudflare)', () => {
+  it('has no GitHub Actions workflow at all', () => {
+    expect(existsSync('.github/workflows/ci.yml')).toBe(false);
     expect(existsSync('.github/workflows/cd.yml')).toBe(false);
     expect(existsSync('.github/workflows/db-migrate.yml')).toBe(false);
-    expect(existsSync('.github/workflows/ci.yml')).toBe(true);
   });
 
-  it('CI never deploys', () => {
-    const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
-    expect(ci).not.toMatch(/wrangler deploy|cf deploy/);
+  it('ci:verify runs every gate fail-closed, build last', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+    const verify: string = pkg.scripts['ci:verify'];
+    for (const gate of [
+      'npm run lint',
+      'npm run format:check',
+      'npm audit --omit=dev --audit-level=high',
+      'npm run typecheck',
+      'npm test',
+      'npm run build',
+    ]) {
+      expect(verify).toContain(gate);
+    }
+    expect(verify.indexOf('npm run build')).toBeGreaterThan(verify.indexOf('npm test'));
+    expect(verify).toContain('&&');
   });
 
   it('cf CLI is pinned and cf:deploy uses the prebuilt output', () => {

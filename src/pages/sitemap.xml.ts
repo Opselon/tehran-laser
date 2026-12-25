@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { resolveCanonicalOrigin } from '../lib/seo/canonical';
 import { all } from '../db/query';
+import { getModuleStateMap } from '../server/features';
+import { isModuleOn } from '../domain/features/state';
 
 /**
  * Canonical origin emitted in every <loc>. `SITE_URL` var wins, so the sitemap
@@ -68,6 +70,17 @@ function buildUrlEntry(url: StaticUrl): string {
 }
 
 export const GET: APIRoute = async () => {
+  // A disabled module's routes 404/redirect; listing them wastes crawl
+  // budget and can sour the whole sitemap. Default on if the read fails.
+  let blogOn = true;
+  let bookingOn = true;
+  try {
+    const modules = await getModuleStateMap(env.DB);
+    blogOn = isModuleOn(modules, 'content-blog');
+    bookingOn = isModuleOn(modules, 'online-booking');
+  } catch {
+    // keep defaults
+  }
   let serviceRows: Array<{ slug: string; updatedAt: string }> = [];
   let blogRows: Array<{ slug: string; publishedAt: string; updatedAt?: string }> = [];
 
@@ -102,7 +115,7 @@ export const GET: APIRoute = async () => {
     lastmod: s.updatedAt ? s.updatedAt.slice(0, 10) : undefined,
   }));
 
-  const blogUrls: StaticUrl[] = validBlog.map((b): StaticUrl => ({
+  const blogUrls: StaticUrl[] = (blogOn ? validBlog : []).map((b): StaticUrl => ({
     loc: `/blog/${b.slug}`,
     changefreq: 'monthly',
     priority: '0.7',
@@ -118,11 +131,13 @@ export const GET: APIRoute = async () => {
     .sort()
     .pop();
 
-  const mergedStatic: StaticUrl[] = staticUrls.map((u) =>
-    CONTENT_BACKED_LOCS.has(u.loc) && newestContent && !u.lastmod
-      ? { ...u, lastmod: newestContent.slice(0, 10) }
-      : u,
-  );
+  const mergedStatic: StaticUrl[] = staticUrls
+    .filter((u) => (u.loc !== '/blog' || blogOn) && (u.loc !== '/booking' || bookingOn))
+    .map((u) =>
+      CONTENT_BACKED_LOCS.has(u.loc) && newestContent && !u.lastmod
+        ? { ...u, lastmod: newestContent.slice(0, 10) }
+        : u,
+    );
 
   const items = [...mergedStatic, ...serviceUrls, ...blogUrls].map((url) =>
     buildUrlEntry(url as StaticUrl),

@@ -45,3 +45,24 @@ describe('readingMinutes', () => {
     expect(readingMinutes(words(1500))).toBe(10);
   });
 });
+
+describe('coverVariants', () => {
+  it('builds the AVIF/WebP/JPEG ladder with real intrinsic dims', async () => {
+    const { coverVariants } = await import('../../src/lib/content/blog-presenter');
+    const v = coverVariants('/images/blog/laser-hair-removal-guide-1200-v1.jpg');
+    expect(v?.avifSrcset).toContain('laser-hair-removal-guide-560-v1.avif 560w');
+    expect(v?.webpSrcset).toContain('laser-hair-removal-guide-1200-v1.webp 1200w');
+    expect(v?.width).toBe(1200);
+    expect(v?.height).toBe(800);
+    expect(coverVariants('/images/blog/skin-preparation-laser-safety-1200-v1.jpg')?.height).toBe(
+      785,
+    );
+  });
+
+  it('returns null for non-versioned or external covers', async () => {
+    const { coverVariants } = await import('../../src/lib/content/blog-presenter');
+    expect(coverVariants('/images/blog/old-1200.jpg')).toBeNull();
+    expect(coverVariants('https://cdn.example/x-1200-v1.jpg')).toBeNull();
+    expect(coverVariants(undefined)).toBeNull();
+  });
+});

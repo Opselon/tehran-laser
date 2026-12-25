@@ -86,6 +86,22 @@ describe('isEdgeCacheable', () => {
     expect(isEdgeCacheable(new Request('https://x.example/api/v1/blog'), path)).toBe(true);
   });
 
+  it('shares only canonical HTML and booking preselect variants', () => {
+    expect(isEdgeCacheable(new Request('https://x.example/?utm_source=ig'), '/')).toBe(false);
+    expect(isEdgeCacheable(new Request('https://x.example/services?page=2'), '/services')).toBe(
+      false,
+    );
+    expect(isEdgeCacheable(new Request('https://x.example/booking?service=chin'), '/booking')).toBe(
+      true,
+    );
+    expect(
+      isEdgeCacheable(
+        new Request('https://x.example/booking?service=chin&utm_source=ig'),
+        '/booking',
+      ),
+    ).toBe(false);
+  });
+
   it('refuses requests carrying a session cookie or an Authorization header', () => {
     expect(isEdgeCacheable(new Request(url, { headers: { cookie: 'tl_session=abc' } }), '/')).toBe(
       false,

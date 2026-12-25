@@ -1,4 +1,9 @@
-# Cloudflare Pages/Workers static-asset headers — Tehran Laser PWA
+# Cloudflare Workers static-asset headers — Tehran Laser
+# (SSR HTML headers live in src/middleware.ts; this file covers assets.)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 /manifest.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
@@ -8,18 +13,20 @@
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: no-cache
 
+# Versioned filenames (-v1) everywhere below: replacing an asset means a new
+# URL, so a year-long immutable pin can never serve stale bytes. The old
+# unversioned names carried a 7-day TTL that Lighthouse cache-insight
+# flagged; versioning is the fix, not a longer TTL on a mutable name.
 /icons/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400, stale-if-error=604800
+  Cache-Control: public, max-age=31536000, immutable
 
-# Imagery is content-stable (filenames are not hashed, so keep immutable off)
-# — a week of browser caching removes a repeat-visit download of ~2.4 MB.
 /images/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400, stale-if-error=604800
+  Cache-Control: public, max-age=31536000, immutable
 
-# Self-hosted Vazirmatn variable font.
+# Self-hosted Vazirmatn variable font subsets (versioned names).
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Fontsource ships under /_astro/ (hashed filenames) — safe to pin forever.
+# Astro hashed bundles — safe to pin forever.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

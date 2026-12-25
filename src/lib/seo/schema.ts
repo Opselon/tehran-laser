@@ -66,12 +66,11 @@ export function createMedicalClinicSchema(origin = DEFAULT_CANONICAL_ORIGIN) {
       'مرکز تخصصی لیزر موهای زائد تهران',
     ],
     url: origin,
-    logo: `${origin}/favicon.svg`,
+    logo: `${origin}/icons/icon-512-v1.png`,
     image: [`${origin}${DEFAULT_OG_IMAGE_PATH}`],
     description: DEFAULT_SEO_DESCRIPTION,
     telephone: CLINIC_CONTACT.telephone,
-    priceRange: 'IRR',
-    currenciesAccepted: 'IRR, IRT',
+    currenciesAccepted: 'IRR',
     paymentAccepted: 'کارت‌خوان بانکی، پرداخت نقدی، پرداخت آنلاین شتاب',
     isAcceptingNewPatients: true,
     medicalSpecialty: ['https://schema.org/Dermatology', 'https://schema.org/PlasticSurgery'],
@@ -147,8 +146,6 @@ export function createMedicalClinicSchema(origin = DEFAULT_CANONICAL_ORIGIN) {
                 description:
                   'پکیج کامل دست، پا، بیکینی، زیر بغل، خط باسن، خط ناف و شکم با شات نامحدود دستگاه لیزر تماسی رادو پلاس',
               },
-              price: '2530000',
-              priceCurrency: 'IRT',
             },
             {
               '@type': 'Offer',
@@ -157,8 +154,6 @@ export function createMedicalClinicSchema(origin = DEFAULT_CANONICAL_ORIGIN) {
                 name: 'لیزر موهای زائد کاربردی (بیکینی و زیر بغل)',
                 description: 'لیزر نواحی حساس با سرمایش پیوسته بدون درد و کاور یکبار مصرف استریل',
               },
-              price: '980000',
-              priceCurrency: 'IRT',
             },
           ],
         },
@@ -184,14 +179,6 @@ export function createWebSiteSchema(origin = DEFAULT_CANONICAL_ORIGIN) {
     description: DEFAULT_SEO_DESCRIPTION,
     inLanguage: 'fa-IR',
     publisher: { '@id': `${origin}/#clinic` },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${origin}/services?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -297,12 +284,14 @@ export function createMedicalProcedureSchema(
       ? {
           '@type': 'Offer',
           url: serviceUrl,
-          price: service.price,
-          priceCurrency: 'IRT',
+          // service.price is Toman; schema.org expects ISO 4217, so emit
+          // IRR (Rial = Toman x 10). 'IRT' is not a currency code.
+          price: service.price * 10,
+          priceCurrency: 'IRR',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: service.price,
-            priceCurrency: 'IRT',
+            price: service.price * 10,
+            priceCurrency: 'IRR',
             valueAddedTaxIncluded: true,
           },
           availability: 'https://schema.org/InStock',
@@ -356,7 +345,7 @@ export function createFAQPageSchema(faqs: FaqItemSchema[]) {
  */
 export function createArticleSchema(post: ArticleSchemaInput, origin = DEFAULT_CANONICAL_ORIGIN) {
   const articleUrl = `${origin}/blog/${post.slug}`;
-  const defaultImage = `${origin}/images/og-share.jpg`;
+  const defaultImage = `${origin}/images/og-share-v1.jpg`;
 
   return {
     '@context': 'https://schema.org',
@@ -401,7 +390,7 @@ export function createArticleSchema(post: ArticleSchemaInput, origin = DEFAULT_C
       url: origin,
       logo: {
         '@type': 'ImageObject',
-        url: `${origin}/favicon.svg`,
+        url: `${origin}/icons/icon-512-v1.png`,
       },
     },
     about: {

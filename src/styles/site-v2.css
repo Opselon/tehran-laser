@@ -27,7 +27,7 @@
   --v2-line-strong: rgba(255, 255, 255, 0.15);
   --v2-ink: #f4f7f6;
   --v2-muted: #a3b0ae;
-  --v2-dim: #7a8785;
+  --v2-dim: #93a5a1; /* ≥4.5:1 on elevated surfaces (was #7a8785 = 4.3:1) */
   --v2-gold: #e8cb8f;
   --v2-gold-deep: #c9a45c;
   --v2-gold-ink: #171104;

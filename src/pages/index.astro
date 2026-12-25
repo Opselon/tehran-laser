@@ -145,7 +145,7 @@ function faDigits(value: string): string {
 ---
 
 <PublicLayout
-  title="تهران لیزر — مرکز تخصصی لیزر تماسی رادو پلاس در قیطریه"
+  title="تهران لیزر — مرکز تخصصی لیزر رادو پلاس و دکا در قیطریه"
   description="کلینیک تخصصی تهران لیزر در قیطریه، خیابان قلندری شمالی. مجهز به دو دستگاه لیزر رادو پلاس (دایود ۸۰۸nm) و دکا (الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm)، سرمایش پیوسته بدون درد، کاور یکبار مصرف اختصاصی، تعرفه شفاف و ۱۵٪ تخفیف رزرو آنلاین."
   canonicalUrl="/"
   jsonLd={[faqJsonLd, breadcrumbJsonLd]}
@@ -156,28 +156,31 @@ function faDigits(value: string): string {
        image twice (measured: 110 KB of 1600w fetched for a 390 px viewport
        while the element went on to use the 800w file). */
     {
-      href: '/images/hero-laser-700.avif',
+      href: '/images/hero-laser-700-v1.avif',
       as: 'image',
       type: 'image/avif',
       media: '(max-width: 767px)',
-      imagesrcset: '/images/hero-laser-700.avif 700w',
+      imagesrcset: '/images/hero-laser-700-v1.avif 700w',
       imagesizes: '96vw',
+      fetchpriority: 'high',
     },
     {
-      href: '/images/hero-laser-1400.avif',
+      href: '/images/hero-laser-1400-v1.avif',
       as: 'image',
       type: 'image/avif',
       media: '(min-width: 768px) and (max-width: 1023px)',
-      imagesrcset: '/images/hero-laser-700.avif 700w, /images/hero-laser-1400.avif 1400w',
+      imagesrcset: '/images/hero-laser-700-v1.avif 700w, /images/hero-laser-1400-v1.avif 1400w',
       imagesizes: '96vw',
+      fetchpriority: 'high',
     },
     {
-      href: '/images/hero-laser-1400.avif',
+      href: '/images/hero-laser-1400-v1.avif',
       as: 'image',
       type: 'image/avif',
       media: '(min-width: 1024px)',
-      imagesrcset: '/images/hero-laser-700.avif 700w, /images/hero-laser-1400.avif 1400w',
+      imagesrcset: '/images/hero-laser-700-v1.avif 700w, /images/hero-laser-1400-v1.avif 1400w',
       imagesizes: '46vw',
+      fetchpriority: 'high',
     },
   ]}
 >
@@ -225,7 +228,7 @@ function faDigits(value: string): string {
         <div class="hero-content">
           <div class="hero-badge">
             <Icon name="award" size={14} />
-            <span>مرکز تخصصی لیزر و زیبایی قیطریه — لیزر تماسی رادو پلاس</span>
+            <span>مرکز تخصصی لیزر و زیبایی قیطریه — رادو پلاس و دکا</span>
           </div>
 
           <h1 class="hero-title">
@@ -278,29 +281,29 @@ function faDigits(value: string): string {
                 <source
                   type="image/avif"
                   media="(max-width: 767px)"
-                  srcset="/images/hero-laser-700.avif 700w"
+                  srcset="/images/hero-laser-700-v1.avif 700w"
                   sizes="96vw"
                 />
                 <source
                   type="image/webp"
                   media="(max-width: 767px)"
-                  srcset="/images/hero-laser-700.webp 700w"
+                  srcset="/images/hero-laser-700-v1.webp 700w"
                   sizes="96vw"
                 />
                 <source
                   type="image/avif"
-                  srcset="/images/hero-laser-700.avif 700w, /images/hero-laser-1400.avif 1400w"
+                  srcset="/images/hero-laser-700-v1.avif 700w, /images/hero-laser-1400-v1.avif 1400w"
                   sizes="(min-width: 1024px) 46vw, 96vw"
                 />
                 <source
                   type="image/webp"
-                  srcset="/images/hero-laser-700.webp 700w, /images/hero-laser-1400.webp 1400w"
+                  srcset="/images/hero-laser-700-v1.webp 700w, /images/hero-laser-1400-v1.webp 1400w"
                   sizes="(min-width: 1024px) 46vw, 96vw"
                 />
                 <img
                   class="hero-visual-img"
-                  src="/images/hero-laser-1400.jpg"
-                  srcset="/images/hero-laser-700.jpg 700w, /images/hero-laser-1400.jpg 1400w"
+                  src="/images/hero-laser-1400-v1.jpg"
+                  srcset="/images/hero-laser-700-v1.jpg 700w, /images/hero-laser-1400-v1.jpg 1400w"
                   sizes="(min-width: 1024px) 46vw, 96vw"
                   alt="جلسه لیزر موهای زائد با دستگاه تماسی روی پوست پا در فضایی آرام و استریل"
                   width="1400"
@@ -795,7 +798,7 @@ function faDigits(value: string): string {
               >
                 @{igHandle}
               </a>
-              <p class="ig-profile-desc">کلینیک تخصصی تهران لیزر — لیزر تماسی رادو پلاس</p>
+              <p class="ig-profile-desc">کلینیک تخصصی تهران لیزر — رادو پلاس و دکا</p>
               <div class="ig-profile-actions">
                 <a
                   href={igProfileUrl}

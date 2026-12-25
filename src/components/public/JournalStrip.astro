@@ -8,6 +8,7 @@
  * the plugin hub state stays the single source of truth for what the site shows.
  */
 import Icon from '../ui/Icon.astro';
+import CoverPicture from './CoverPicture.astro';
 import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { cspSafeCover, readingMinutes } from '../../lib/content/blog-presenter';
 
@@ -56,15 +57,13 @@ const gridClass =
             <article class="journal-card">
               {cover && (
                 <div class="journal-media">
-                  <img
-                    src={cover}
+                  <CoverPicture
+                    cover={cover}
                     alt={`تصویر شاخص مقاله ${post.title}`}
                     class="journal-img"
-                    width="800"
-                    height="500"
+                    sizes="(max-width: 767px) 92vw, 33vw"
                     loading="lazy"
                     fetchpriority="low"
-                    decoding="async"
                     /* A cover that fails to decode takes its whole slot with
                          it — an empty 8:5 box reads as a broken image, while a
                          text-first card reads as a deliberate design. */

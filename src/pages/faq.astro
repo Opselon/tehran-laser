@@ -283,24 +283,12 @@ const breadcrumbJsonLd = createBreadcrumbSchema(breadcrumbItems);
     <section class="faq-main-section">
       <div class="container container-faq">
         <!-- Category Filter Pills in 3D Obsidian-Gold -->
-        <div class="category-pills-bar" role="tablist" aria-label="دسته‌بندی سوالات متداول">
-          <button
-            type="button"
-            class="cat-pill active"
-            data-category="all"
-            role="tab"
-            aria-selected="true"
-          >
+        <div class="category-pills-bar" role="group" aria-label="دسته‌بندی سوالات متداول">
+          <button type="button" class="cat-pill active" data-category="all" aria-pressed="true">
             <Icon name="sparkles" size={15} />
             <span>همه سوالات ({toPersianDigits(combinedFaqs.length)})</span>
           </button>
-          <button
-            type="button"
-            class="cat-pill"
-            data-category="preparation"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="cat-pill" data-category="preparation" aria-pressed="false">
             <Icon name="checkCircle" size={15} />
             <span>آمادگی قبل از لیزر</span>
           </button>
@@ -308,39 +296,20 @@ const breadcrumbJsonLd = createBreadcrumbSchema(breadcrumbItems);
             type="button"
             class="cat-pill"
             data-category="contraindications"
-            role="tab"
-            aria-selected="false"
+            aria-pressed="false"
           >
             <Icon name="warning" size={15} />
             <span>منع مصرف و ایمنی</span>
           </button>
-          <button
-            type="button"
-            class="cat-pill"
-            data-category="intervals"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="cat-pill" data-category="intervals" aria-pressed="false">
             <Icon name="calendar" size={15} />
             <span>فواصل و تعداد جلسات</span>
           </button>
-          <button
-            type="button"
-            class="cat-pill"
-            data-category="pain"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="cat-pill" data-category="pain" aria-pressed="false">
             <Icon name="snowflake" size={15} />
             <span>مدیریت درد و کولینگ</span>
           </button>
-          <button
-            type="button"
-            class="cat-pill"
-            data-category="booking"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="cat-pill" data-category="booking" aria-pressed="false">
             <Icon name="card" size={15} />
             <span>رزرو و تعرفه‌ها</span>
           </button>
@@ -525,10 +494,10 @@ const breadcrumbJsonLd = createBreadcrumbSchema(breadcrumbItems);
         pill.addEventListener('click', function () {
           catPills.forEach(function (p) {
             p.classList.remove('active');
-            p.setAttribute('aria-selected', 'false');
+            p.setAttribute('aria-pressed', 'false');
           });
           pill.classList.add('active');
-          pill.setAttribute('aria-selected', 'true');
+          pill.setAttribute('aria-pressed', 'true');
           activeCategory = pill.getAttribute('data-category') || 'all';
           filterFaqs();
         });
@@ -546,10 +515,10 @@ const breadcrumbJsonLd = createBreadcrumbSchema(breadcrumbItems);
           catPills.forEach(function (p) {
             if (p.getAttribute('data-category') === 'all') {
               p.classList.add('active');
-              p.setAttribute('aria-selected', 'true');
+              p.setAttribute('aria-pressed', 'true');
             } else {
               p.classList.remove('active');
-              p.setAttribute('aria-selected', 'false');
+              p.setAttribute('aria-pressed', 'false');
             }
           });
           filterFaqs();

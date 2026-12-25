@@ -16,5 +16,9 @@ export default defineConfig({
   server: { port: 4321, host: false },
   security: { checkOrigin: true },
   build: { inlineStylesheets: 'auto' },
-  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  // Astro's prefetch runtime (page.*.js) sat in the critical chain of every
+  // page (311 ms max critical-path latency in the owner's Lighthouse run)
+  // to hover-prefetch links. The edge cache makes navigations fast without
+  // it; booking chunks warm on intent instead (booking.astro).
+  prefetch: false,
 });

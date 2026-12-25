@@ -23,7 +23,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply tehran-laser-db --remote",
     "db:seed:admin": "node scripts/seed-dev-admin.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "hash:password": "node scripts/hash-password.mjs"
+    "hash:password": "node scripts/hash-password.mjs",
+    "ci:verify": "npm run lint && npm run format:check && npm audit --omit=dev --audit-level=high && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -48,6 +49,7 @@
     "globals": "^16.0.0",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.71.0",
     "vitest": "~4.1.11",

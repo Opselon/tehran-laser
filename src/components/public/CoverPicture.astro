@@ -1,0 +1,67 @@
+---
+/**
+ * Blog cover picture element: AVIF/WebP/JPEG ladder for self-hosted covers
+ * (coverVariants), plain img for anything else. One component so the blog
+ * index, article page, related cards and homepage journal strip can never
+ * drift back to shipping the 1200w JPEG into a card slot.
+ */
+import { coverVariants } from '../../lib/content/blog-presenter';
+
+interface Props {
+  cover: string;
+  alt: string;
+  class?: string;
+  sizes: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  /** Fallback intrinsic size for non-variant covers. */
+  width?: number;
+  height?: number;
+  onerror?: string;
+}
+
+const {
+  cover,
+  alt,
+  class: className,
+  sizes,
+  loading = 'lazy',
+  fetchpriority,
+  width = 1200,
+  height = 800,
+  onerror,
+} = Astro.props;
+const variants = coverVariants(cover);
+---
+
+{variants ? (
+  <picture>
+    <source type="image/avif" srcset={variants.avifSrcset} sizes={sizes} />
+    <source type="image/webp" srcset={variants.webpSrcset} sizes={sizes} />
+    <img
+      src={cover}
+      srcset={variants.jpegSrcset}
+      sizes={sizes}
+      alt={alt}
+      class={className}
+      width={variants.width}
+      height={variants.height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      onerror={onerror}
+    />
+  </picture>
+) : (
+  <img
+    src={cover}
+    alt={alt}
+    class={className}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    onerror={onerror}
+  />
+)}

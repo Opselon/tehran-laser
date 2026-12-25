@@ -1,0 +1,23 @@
+/* Self-hosted Vazirmatn Variable subsets (scripts/subset-fonts.py).
+   Stable /fonts/* URLs so the Arabic subset — every Persian glyph — can be
+   preloaded from PublicLayout; the Latin subset loads on demand for the few
+   Latin words (Rado, TEC, nm, handles). Axis narrowed to 400–900, the range
+   the design actually uses. font-display: swap + preload = text paints in
+   the real face without a blocking period or a visible swap reflow. */
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/vazirmatn-arabic-v1.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+200C-200F, U+2010-2011, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/vazirmatn-latin-v1.woff2') format('woff2-variations');
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2605, U+2713;
+}

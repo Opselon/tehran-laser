@@ -1416,3 +1416,59 @@ body.theme-dark-obsidian main .gold-gradient {
   color: var(--ux-accent-solid);
   -webkit-text-fill-color: var(--ux-accent-solid);
 }
+
+/* ── Rendering containment (CWV) ──────────────────────────────────────────
+   Below-the-fold sections skip style/layout/paint until they approach the
+   viewport. Measured before this rule: styleLayout alone was 1.2–1.6 s of
+   throttled main-thread time on mobile (TBT 380–450 ms) for pages whose
+   first screen is a hero. `contain-intrinsic-size: auto` remembers each
+   section's real height after first render, so scroll position and the
+   scrollbar stay honest; the placeholders only size the first pass.
+   The first section (hero / page header) is never contained. */
+main > section:nth-of-type(n + 2),
+.site-footer {
+  content-visibility: auto;
+  /* Placeholder must be >= the section's real height or contained children
+     overflow the box and overlap following sections in layout coordinates
+     (axe target-size reads that as obscured). Sizes below are measured
+     section heights (412px / 1440px, 2026-12-25) rounded up. */
+  contain-intrinsic-size: auto 950px;
+}
+main > section.services-section {
+  contain-intrinsic-size: auto 7400px;
+}
+main > section.candela-showcase-section {
+  contain-intrinsic-size: auto 1700px;
+}
+main > section.journal-section {
+  contain-intrinsic-size: auto 1400px;
+}
+main > section.category-switch-section {
+  contain-intrinsic-size: auto 11500px;
+}
+.site-footer {
+  contain-intrinsic-size: auto 1150px;
+}
+@media (min-width: 1024px) {
+  main > section:nth-of-type(n + 2) {
+    contain-intrinsic-size: auto 800px;
+  }
+  main > section.services-section {
+    contain-intrinsic-size: auto 2700px;
+  }
+  main > section.candela-showcase-section {
+    contain-intrinsic-size: auto 1300px;
+  }
+  main > section.clinic-gallery-section {
+    contain-intrinsic-size: auto 1450px;
+  }
+  main > section.journal-section {
+    contain-intrinsic-size: auto 1050px;
+  }
+  main > section.category-switch-section {
+    contain-intrinsic-size: auto 3900px;
+  }
+  .site-footer {
+    contain-intrinsic-size: auto 500px;
+  }
+}

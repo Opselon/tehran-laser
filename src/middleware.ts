@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
-import { env } from 'cloudflare:workers';
+import { env, waitUntil } from 'cloudflare:workers';
 import { loadAuthUser } from './server/auth/session';
 import { readSessionCookie } from './lib/security/session-cookie';
 import { fail } from './lib/api/respond';
@@ -37,11 +37,11 @@ function applySecurityHeaders(response: Response): void {
       'content-security-policy',
       [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline'",
+        "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -84,6 +84,12 @@ function applyPublicCache(response: Response, request: Request, pathname: string
    and are unit-tested there; this file only wires them into the request flow.
    A stored copy keeps the security headers applied below, so a hit is
    identical to a miss in every respect except speed. */
+
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/about': '/clinic',
+  '/blog/skin-preparation-before-laser': '/blog/skin-preparation-and-laser-safety',
+  '/services/back-neck': '/services/under-chin-back-neck',
+};
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const startedAt = Date.now();
@@ -129,6 +135,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   context.locals.auth = auth;
 
+  /* Legacy URLs Google still has indexed (GSC 2026-12-25): the old blog slug
+     5xx'd in November and /services/back-neck 404s; both have a real renamed
+     successor, so 301 instead of wasting the crawl. /about was the pre-clinic
+     page. No internal link points at any of these (verified by grep). */
+  const legacyRedirect = LEGACY_REDIRECTS[pathname];
+  if (legacyRedirect && context.request.method === 'GET') {
+    const moved = context.redirect(legacyRedirect, 301);
+    applySecurityHeaders(moved);
+    return finish(moved);
+  }
+
   /* Read path: serve an anonymous page straight from the edge cache. The read
      happens before `next()`, so a hit skips SSR and every D1 query behind it. */
   const cache = !token && isEdgeCacheable(context.request, pathname) ? getEdgeCacheStore() : null;
@@ -141,21 +158,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
   }
 
-  let response = await next();
-  // First paint (Iran slow mobile): public HTML async CSS + inline critical
-  // in layout; admin keeps render-blocking CSS.
-  if (
-    !pathname.startsWith('/admin') &&
-    !pathname.startsWith('/api') &&
-    (response.headers.get('content-type') || '').includes('text/html')
-  ) {
-    const html = await response.text();
-    const asyncHtml = html.replace(
-      /<link rel="stylesheet" href="([^"]+)">/g,
-      '<link rel="preload" as="style" href="$1" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="$1"></noscript>',
-    );
-    response = new Response(asyncHtml, response);
-  }
+  const response = await next();
+  // Stylesheets stay render-blocking on purpose. The previous async-CSS
+  // rewrite (preload + onload swap) painted unstyled HTML first and then
+  // reflowed the whole page when ~190 KB of CSS landed: measured CLS
+  // 0.07–1.30 and TBT up to 2.3 s on Lighthouse mobile (2026-12-25 audit),
+  // plus axe reading default link colours mid-swap. One blocking sheet is
+  // a single style/layout pass and CLS ≈ 0.
   if (
     (pathname.startsWith('/admin') ||
       pathname.startsWith('/api') ||
@@ -179,7 +188,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
         `public, max-age=${EDGE_TTL_S}, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400`,
       );
     }
-    await writeEdgeCache(cache, context.url, response);
+    // Off the response path: the visitor must not wait for the cache write.
+    waitUntil(writeEdgeCache(cache, context.url, response));
   }
 
   return finish(response, cache ? 'MISS' : undefined);

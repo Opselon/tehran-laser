@@ -17,6 +17,7 @@ import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { cspSafeCover, readingMinutes } from '../../lib/content/blog-presenter';
 import { createBreadcrumbSchema } from '../../lib/seo';
 import Icon from '../../components/ui/Icon.astro';
+import CoverPicture from '../../components/public/CoverPicture.astro';
 import '../../styles/blog-index.css';
 
 let postsPage: Awaited<ReturnType<typeof listPublicBlogPosts>> = { items: [], nextCursor: null };
@@ -147,7 +148,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
     </header>
 
     <!-- Main Content Container -->
-    <main class="container blog-main-container">
+    <div class="container blog-main-container">
       <!-- Category Filter Tabs -->
       <nav class="blog-category-bar" aria-label="فیلتر دسته‌بندی مقالات">
         <div class="category-chips-list" id="categoryChips">
@@ -186,14 +187,13 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               <article class="featured-card-3d">
                 <div class="featured-image-col">
                   {featuredCover ? (
-                    <img
-                      src={featuredCover}
+                    <CoverPicture
+                      cover={featuredCover}
                       alt={`تصویر شاخص مقاله ${featuredPost.title}`}
                       class="featured-img"
-                      width="1200"
-                      height="675"
+                      sizes="(max-width: 900px) 92vw, 55vw"
                       loading="eager"
-                      decoding="async"
+                      fetchpriority="high"
                       onerror="this.style.display='none';this.parentElement.classList.add('img-load-failed')"
                     />
                   ) : (
@@ -270,14 +270,12 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                   <article class="article-card-3d" data-category={cat.id}>
                     <div class="article-card-img-wrap">
                       {postCover ? (
-                        <img
-                          src={postCover}
+                        <CoverPicture
+                          cover={postCover}
                           alt={`تصویر شاخص مقاله ${post.title}`}
                           class="article-card-img"
-                          width="800"
-                          height="450"
+                          sizes="(max-width: 767px) 92vw, 33vw"
                           loading="lazy"
-                          decoding="async"
                           onerror="this.style.display='none';this.parentElement.classList.add('img-load-failed')"
                         />
                       ) : (
@@ -365,7 +363,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
           </div>
         </div>
       </section>
-    </main>
+    </div>
   </div>
 
   <script>

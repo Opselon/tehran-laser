@@ -78,13 +78,74 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 
   <section class="section booking-page-section">
     <div class="container container-sm">
-      <BookingWizard
-        client:load
-        initialServices={services}
-        preselectedSlug={serviceParam}
-        preselectedDevice={deviceParam}
-        preselectedCategory={categoryParam}
+      {/* SSR step 1 paints with zero JS; React hydrates on first intent
+          (see hydrate.ts). Props ride in a JSON block the loader reads. */}
+      <div id="booking-island">
+        <BookingWizard
+          initialServices={services}
+          preselectedSlug={serviceParam}
+          preselectedDevice={deviceParam}
+          preselectedCategory={categoryParam}
+        />
+      </div>
+      <script
+        type="application/json"
+        id="booking-props"
+        set:html={JSON.stringify({
+          initialServices: services,
+          preselectedSlug: serviceParam,
+          preselectedDevice: deviceParam,
+          preselectedCategory: categoryParam,
+        }).replace(/</g, '\\u003c')}
       />
+      <script>
+        const island = document.getElementById('booking-island');
+        const propsEl = document.getElementById('booking-props');
+        let started = false;
+        let pendingClick: HTMLElement | null = null;
+        async function hydrate() {
+          if (started || !island || !propsEl) return;
+          started = true;
+          const [{ hydrateBookingIsland }] = await Promise.all([
+            import('../components/booking/hydrate'),
+          ]);
+          hydrateBookingIsland(island, JSON.parse(propsEl.textContent || '{}'));
+          if (pendingClick) {
+            const target = pendingClick;
+            pendingClick = null;
+            // Replay the tap that triggered hydration so the first
+            // interaction is never swallowed.
+            requestAnimationFrame(() => target.click());
+          }
+        }
+        if (island) {
+          island.addEventListener(
+            'click',
+            (event) => {
+              if (started) return;
+              const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+                'button, a, input, select, textarea, label',
+              );
+              if (target) {
+                pendingClick = target;
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              hydrate();
+            },
+            true,
+          );
+          // Warm the chunks while the visitor reads/scrolls toward the form;
+          // execution still waits for real intent inside the island.
+          const warm = () => {
+            import('../components/booking/hydrate').catch(() => {});
+          };
+          window.addEventListener('scroll', warm, { once: true, passive: true });
+          island.addEventListener('pointerenter', warm, { once: true });
+          island.addEventListener('focusin', hydrate, { once: true });
+          island.addEventListener('keydown', hydrate, { once: true });
+        }
+      </script>
     </div>
   </section>
 </PublicLayout>

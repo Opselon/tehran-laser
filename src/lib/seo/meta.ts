@@ -85,7 +85,7 @@ export const DEKA_WAVELENGTHS_NM = [755, 1064] as const;
  * Absolute default share image. Social crawlers reject relative og:image URLs;
  * keep the canonical-origin resolution in one place (see buildOgImageUrl).
  */
-export const DEFAULT_OG_IMAGE_PATH = '/images/og-share.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/images/og-share-v1.jpg';
 export const DEFAULT_OG_IMAGE_ALT = 'کلینیک تخصصی تهران لیزر — مرکز لیزر موهای زائد قیطریه';
 
 /** Persian digits helper for metadata that must read as Persian numerals. */

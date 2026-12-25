@@ -646,25 +646,18 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 
         <!-- Device switch (migration 0016): Rado Plus vs Deka — swaps every
              price on this panel and carries the choice into the booking links. -->
-        <div class="device-toggle-row" role="tablist" aria-label="انتخاب دستگاه">
+        <div class="device-toggle-row" role="group" aria-label="انتخاب دستگاه">
           <span class="device-toggle-label">دستگاه:</span>
           <button
             type="button"
             class="device-toggle-btn active"
             data-device="rado"
-            role="tab"
-            aria-selected="true"
+            aria-pressed="true"
           >
             رادو پلاس
             <span class="device-toggle-note">لیزر تماسی</span>
           </button>
-          <button
-            type="button"
-            class="device-toggle-btn"
-            data-device="deka"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="device-toggle-btn" data-device="deka" aria-pressed="false">
             دکا
             <span class="device-toggle-note">شاتی</span>
           </button>
@@ -901,20 +894,20 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 
         <!-- Filter & View Controls -->
         <div class="catalog-controls-bar mt-5">
-          <div class="filter-pills" role="tablist" aria-label="فیلتر نواحی لیزر">
-            <button type="button" class="filter-btn active" data-filter="all">
+          <div class="filter-pills" role="group" aria-label="فیلتر نواحی لیزر">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
               <Icon name="sparkles" size={15} />
               <span>همه ۲۰ ناحیه تخصصی</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="face">
+            <button type="button" class="filter-btn" data-filter="face" aria-pressed="false">
               <Icon name="star" size={15} />
               <span>صورت و گردن</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="upper">
+            <button type="button" class="filter-btn" data-filter="upper" aria-pressed="false">
               <Icon name="shield" size={15} />
               <span>دست و بالاتنه</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="lower">
+            <button type="button" class="filter-btn" data-filter="lower" aria-pressed="false">
               <Icon name="gem" size={15} />
               <span>پا و پایین‌تنه</span>
             </button>
@@ -925,6 +918,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               type="button"
               class="view-toggle-btn active"
               id="viewCardsBtn"
+              aria-pressed="true"
               aria-label="نمایش کارتی"
             >
               <Icon name="gem" size={16} />
@@ -934,6 +928,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               type="button"
               class="view-toggle-btn"
               id="viewTableBtn"
+              aria-pressed="false"
               aria-label="نمایش جدول تعرفه‌ها"
             >
               <Icon name="list" size={16} />
@@ -1236,25 +1231,18 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
              booking links. Men's packages are priced on Rado Plus; the
              tariff table below shows both devices, and the note below (shown
              only on Deka) says so plainly, so the toggle never looks inert. -->
-        <div class="device-toggle-row" role="tablist" aria-label="انتخاب دستگاه">
+        <div class="device-toggle-row" role="group" aria-label="انتخاب دستگاه">
           <span class="device-toggle-label">دستگاه:</span>
           <button
             type="button"
             class="device-toggle-btn active"
             data-device="rado"
-            role="tab"
-            aria-selected="true"
+            aria-pressed="true"
           >
             رادو پلاس
             <span class="device-toggle-note">لیزر تماسی</span>
           </button>
-          <button
-            type="button"
-            class="device-toggle-btn"
-            data-device="deka"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" class="device-toggle-btn" data-device="deka" aria-pressed="false">
             دکا
             <span class="device-toggle-note">شاتی</span>
           </button>
@@ -1700,21 +1688,31 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
     // in a stale state when the user returns, so restore the catalogue
     // defaults on every tab change.
     function resetFemaleControls() {
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
       allBtn?.classList.add('active');
+      allBtn?.setAttribute('aria-pressed', 'true');
       applyFilter('all');
 
       tableBtn?.classList.remove('active');
+      tableBtn?.setAttribute('aria-pressed', 'false');
       cardsBtn?.classList.add('active');
+      cardsBtn?.setAttribute('aria-pressed', 'true');
       cardGrid?.classList.remove('hidden');
       tableView?.classList.add('hidden');
     }
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         applyFilter(btn.getAttribute('data-filter') || 'all');
       });
     });
@@ -1726,14 +1724,18 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 
     viewCardsBtn?.addEventListener('click', () => {
       cardsBtn.classList.add('active');
+      cardsBtn.setAttribute('aria-pressed', 'true');
       tableBtn?.classList.remove('active');
+      tableBtn?.setAttribute('aria-pressed', 'false');
       cardGrid?.classList.remove('hidden');
       tableView?.classList.add('hidden');
     });
 
     viewTableBtn?.addEventListener('click', () => {
       tableBtn.classList.add('active');
+      tableBtn.setAttribute('aria-pressed', 'true');
       cardsBtn?.classList.remove('active');
+      cardsBtn?.setAttribute('aria-pressed', 'false');
       tableView?.classList.remove('hidden');
       cardGrid?.classList.add('hidden');
     });
@@ -1754,7 +1756,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
       deviceBtns.forEach((b) => {
         const isActive = b.getAttribute('data-device') === device;
         b.classList.toggle('active', isActive);
-        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
       // Men's packages are Rado-only: when Deka is chosen, say so plainly
       // instead of leaving the prices unchanged with no explanation.

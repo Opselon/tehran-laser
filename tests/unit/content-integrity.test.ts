@@ -172,22 +172,23 @@ describe('image delivery: lazy below the fold, intrinsic size everywhere', () =>
     const img = home.match(/<img\s+class="hero-visual-img[\s\S]*?\/>/)?.[0] ?? '';
     expect(img).toContain('loading="eager"');
     expect(img).toContain('fetchpriority="high"');
-    expect(img).toContain('hero-laser-700.jpg 700w');
+    expect(img).toContain('hero-laser-700-v1.jpg 700w');
   });
 
   it('ships every gallery rung the srcset advertises', () => {
     const names = [...gallery.matchAll(/src:\s*'([^']+)'/g)].map((m) => m[1]);
     expect(names.length).toBeGreaterThanOrEqual(3);
+    // Versioned (-v1) names: /images/* is cached immutable for a year.
     const suffixes = [
-      '-560.avif',
-      '-560.webp',
-      '-560.jpg',
-      '-800.avif',
-      '-800.webp',
-      '-800.jpg',
-      '.avif',
-      '.webp',
-      '.jpg',
+      '-560-v1.avif',
+      '-560-v1.webp',
+      '-560-v1.jpg',
+      '-800-v1.avif',
+      '-800-v1.webp',
+      '-800-v1.jpg',
+      '-1600-v1.avif',
+      '-1600-v1.webp',
+      '-1600-v1.jpg',
     ];
     const missing = names.flatMap((name) =>
       suffixes

@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/vazirmatn/index.css';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/utilities.css';
 import '../styles/base.css';
@@ -52,6 +52,7 @@ interface PreloadAsset {
   media?: string;
   imagesrcset?: string;
   imagesizes?: string;
+  fetchpriority?: 'high' | 'low' | 'auto';
 }
 
 interface Props {
@@ -64,6 +65,8 @@ interface Props {
   ogImage?: string | undefined;
   /** Alt text for the share image. Defaults to the clinic's branded alt. */
   ogImageAlt?: string | undefined;
+  ogImageWidth?: number | undefined;
+  ogImageHeight?: number | undefined;
   keywords?: string[];
   noindex?: boolean;
   nofollow?: boolean;
@@ -85,6 +88,8 @@ const {
   ogType = 'website',
   ogImage,
   ogImageAlt,
+  ogImageWidth,
+  ogImageHeight,
   keywords,
   noindex = false,
   nofollow = false,
@@ -248,6 +253,8 @@ const whatsappHref = whatsappPhone
       ogType={ogType}
       ogImage={absoluteOgImage}
       ogImageAlt={ogImageAlt}
+      ogImageWidth={ogImageWidth}
+      ogImageHeight={ogImageHeight}
       articleMeta={articleMeta}
       geo={CLINIC_GEO_LOCATION}
       hreflangAlternate={resolvedCanonical}
@@ -260,7 +267,23 @@ const whatsappHref = whatsappPhone
          lookup and a TLS handshake to an origin this page never uses). -->
     <!-- The Arabic subset carries every Persian glyph, so it is the one font
          file on the critical path; preloading it removes the swap-induced
-         reflow that measured 0.196 CLS on desktop. -->
+         reflow. Stable self-hosted URL (scripts/subset-fonts.py). -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/vazirmatn-arabic-v1.woff2"
+      crossorigin
+    />
+    {/* Latin subset too: unpreloaded it swapped in late and shifted clinic
+        hero badges / article body (CLS 0.08-0.14 desktop, CWV audit). */}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/vazirmatn-latin-v1.woff2"
+      crossorigin
+    />
     {preload.map((asset) => (
       <link
         rel="preload"
@@ -270,6 +293,7 @@ const whatsappHref = whatsappPhone
         media={asset.media}
         imagesrcset={asset.imagesrcset}
         imagesizes={asset.imagesizes}
+        fetchpriority={asset.fetchpriority}
       />
     ))}
 
@@ -411,7 +435,7 @@ const whatsappHref = whatsappPhone
 
       <!-- Mobile Navigation Drawer. Labelled by the brand mark so a screen
            reader lands here with context instead of a bare "navigation". -->
-      <div id="mobileDrawer" class="mobile-drawer" hidden aria-label="منوی موبایل">
+      <div id="mobileDrawer" class="mobile-drawer" hidden>
         <nav class="mobile-drawer-nav" aria-label="منوی موبایل">
           {primaryNav.map((item) => (
             <a
