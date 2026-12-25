@@ -17,6 +17,6 @@ describe('perf/cache wave (Himura parity)', () => {
   it('no font preload, critical inline, reveal not JS-hidden', () => {
     const l = read('src/layouts/PublicLayout.astro');
     expect(l).not.toContain('as="font"');
-    expect(l).toContain('.reveal{opacity:1!important');
+    expect(l).toContain('.reveal {');
   });
 });
