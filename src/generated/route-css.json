@@ -1,14 +1,35 @@
 {
-  "home": "/css/home.952ce617fe.css",
-  "services": "/css/services.7307f0f14c.css",
-  "service-slug": "/css/service-slug.9346f2cc92.css",
-  "blog": "/css/blog.98ced65d5c.css",
-  "blog-slug": "/css/blog-slug.df9bef2ba2.css",
-  "booking": "/css/booking.4b40342089.css",
-  "clinic": "/css/clinic.52aa8fdf7c.css",
-  "contact": "/css/contact.ebf05c9e21.css",
-  "faq": "/css/faq.e8c0b03eb4.css",
-  "legal": "/css/legal.b834d046b8.css",
-  "not-found": "/css/not-found.e9d78c64ee.css",
-  "server-error": "/css/server-error.0f17d632f8.css"
+  "routes": {
+    "home": "/css/home.5fefd90127.css",
+    "services": "/css/services.180f4fa84f.css",
+    "service-slug": "/css/service-slug.1777a39a0a.css",
+    "blog": "/css/blog.a3921d25b6.css",
+    "blog-slug": "/css/blog-slug.e03fd29f13.css",
+    "booking": "/css/booking.9aedead847.css",
+    "clinic": "/css/clinic.344e55e4a8.css",
+    "contact": "/css/contact.9651a35511.css",
+    "faq": "/css/faq.ced31649ab.css",
+    "legal": "/css/legal.d6427bb1d4.css",
+    "not-found": "/css/not-found.b2602f9112.css",
+    "server-error": "/css/server-error.f90bc9c2ce.css"
+  },
+  "modules": {
+    "announcement-bar": "/css/module-announcement-bar.479617dab6.css",
+    "whatsapp-float": "/css/module-whatsapp-float.8e13174b3a.css",
+    "stat-band": "/css/module-stat-band.b2af9f5bec.css"
+  },
+  "deferred": {
+    "home": "/css/home-deferred.7510361e14.css",
+    "services": "/css/services-deferred.7625f525ec.css",
+    "service-slug": "/css/service-slug-deferred.b2440f4ed1.css",
+    "blog": "/css/blog-deferred.214a2bced6.css",
+    "blog-slug": "/css/blog-slug-deferred.a791488fa5.css",
+    "booking": "/css/booking-deferred.f93b93b889.css",
+    "clinic": "/css/clinic-deferred.128cafb4ee.css",
+    "contact": "/css/contact-deferred.f3e4a16e52.css",
+    "faq": "/css/faq-deferred.8d94bbb2cd.css",
+    "legal": "/css/legal-deferred.dfd012951c.css",
+    "not-found": "/css/not-found-deferred.54a0890f4e.css",
+    "server-error": "/css/server-error-deferred.54a0890f4e.css"
+  }
 }

@@ -129,6 +129,7 @@ function faDigits(value: string): string {
   canonicalUrl="/"
   jsonLd={[faqJsonLd, breadcrumbJsonLd]}
   theme="dark"
+  extraModuleCss={isOn('stat-band') ? ['stat-band' as const] : []}
   preload={[
     /* Mirrors the <picture> candidate lists exactly — a preload whose
        `imagesrcset` does not match what the element resolves to downloads the

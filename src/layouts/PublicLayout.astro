@@ -3,7 +3,7 @@
    sources are derived into one sheet per route by
    scripts/build-route-css.mjs; importing them here shipped 192 KB with
    82 % unused on every page. The <link> is emitted in <head> below. */
-import { routeCssHref } from '../lib/route-css';
+import { deferredCssHref, moduleCssHref, routeCssHref, type ModuleCssKey } from '../lib/route-css';
 import Icon from '../components/ui/Icon.astro';
 import BrandMark from '../components/ui/BrandMark.astro';
 import SeoHead from '../components/ui/SeoHead.astro';
@@ -67,6 +67,9 @@ interface Props {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   theme?: 'dark' | 'light';
   bodyClass?: string;
+  /** Page-owned module sheets to link (e.g. stat-band on the homepage),
+      decided by the same module state that renders the markup. */
+  extraModuleCss?: ModuleCssKey[];
   /** Open Graph article extensions; only read when ogType="article". */
   articlePublishedTime?: string | undefined;
   articleModifiedTime?: string | undefined;
@@ -94,6 +97,7 @@ const {
   // Dark is now the default; a page can still opt out with theme="light".
   theme = 'dark',
   bodyClass = '',
+  extraModuleCss = [],
   articlePublishedTime,
   articleModifiedTime,
   articleAuthor,
@@ -233,6 +237,16 @@ const whatsappShow = isOn('whatsapp-float') && whatsappPhone.length >= 10;
 const whatsappHref = whatsappPhone
   ? `https://wa.me/${whatsappPhone}${whatsappCfg.message ? `?text=${encodeURIComponent(String(whatsappCfg.message))}` : ''}`
   : '';
+/* One predicate per module drives BOTH the markup below and the module
+   stylesheet link in <head> (wave 3 partition): an off module ships no
+   CSS, an on module always has its sheet, and toggling from admin needs
+   no deploy. Empty announcement message = no markup and no link. */
+const announcementShow = isOn('announcement-bar') && !!announcementMessage;
+const moduleCssLinks: ModuleCssKey[] = [
+  ...(announcementShow ? (['announcement-bar'] as ModuleCssKey[]) : []),
+  ...(whatsappShow ? (['whatsapp-float'] as ModuleCssKey[]) : []),
+  ...extraModuleCss,
+];
 ---
 
 <!doctype html>
@@ -313,18 +327,6 @@ const whatsappHref = whatsappPhone
         max-width: 100%;
         height: auto;
       }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      html.js .reveal {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      html.js .reveal.is-visible {
-        opacity: 1;
-        transform: none;
-      }
     </style>
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -332,7 +334,76 @@ const whatsappHref = whatsappPhone
     {/* Last in <head>, where Astro used to inject the bundled sheets: the
         inline critical style above must not win over the design system
         (it sets a fallback font-family that would shadow Vazirmatn). */}
-    <link rel="stylesheet" href={routeCssHref(currentPath)} />
+    <link rel="stylesheet" href={routeCssHref(currentPath)} data-route-css />
+    {/* Module sheets after the route sheet, render-blocking like it: they
+        rely on its custom properties and must win same-specificity ties
+        against base rules. Only linked when the module renders. */}
+    {moduleCssLinks.map((key) => (
+      <link rel="stylesheet" href={moduleCssHref(key)} />
+    ))}
+    {/* Deferred sheet (wave 3): hover-only + hidden drawer/basket panel
+        rules cannot affect first paint, so they load on first interaction
+        or scroll intent instead of blocking it. Drawer/basket open
+        handlers await __loadDeferredCss, so a panel never opens unstyled;
+        print/reduced-motion/focus rules stayed in the critical sheet.
+        No-JS visitors get the sheet through <noscript> below. */}
+    <script is:inline define:vars={{ deferredHref: deferredCssHref(currentPath) }}>
+      (function () {
+        let promise = null;
+        function load() {
+          if (promise) return promise;
+          promise = new Promise(function (resolve) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = deferredHref;
+            link.onload = function () {
+              resolve(true);
+            };
+            link.onerror = function () {
+              resolve(false);
+            };
+            /* Insert right after the route sheet — the position these
+               rules held inside it — so module sheets and the hoisted
+               LayoutStyles block keep winning the same ties as before
+               (appending to <head> flipped .basket-clear display). */
+            const routeLink = document.querySelector('link[data-route-css]');
+            if (routeLink && routeLink.parentNode) {
+              routeLink.parentNode.insertBefore(link, routeLink.nextSibling);
+            } else {
+              document.head.appendChild(link);
+            }
+          });
+          return promise;
+        }
+        window.__loadDeferredCss = load;
+        ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchmove'].forEach(function (event) {
+          window.addEventListener(event, load, { once: true, passive: true, capture: true });
+        });
+        if (window.location.hash) load();
+        document.addEventListener('DOMContentLoaded', function () {
+          if (!('IntersectionObserver' in window)) return;
+          const io = new IntersectionObserver(
+            function (entries) {
+              if (
+                entries.some(function (entry) {
+                  return entry.isIntersecting;
+                })
+              ) {
+                load();
+                io.disconnect();
+              }
+            },
+            { rootMargin: '800px' },
+          );
+          document.querySelectorAll('main > section:nth-of-type(n+4)').forEach(function (section) {
+            io.observe(section);
+          });
+        });
+      })();
+    </script>
+    <noscript>
+      <link rel="stylesheet" href={deferredCssHref(currentPath)} />
+    </noscript>
   </head>
   <body class:list={[theme === 'dark' ? 'theme-dark-obsidian' : '', bodyClass]}>
     <!-- WCAG 2.4.1 Bypass Blocks — first focusable element -->
@@ -342,7 +413,7 @@ const whatsappHref = whatsappPhone
 
     <!-- Top announcement / trust strip. Rendered by the `announcement-bar`
          module — until it is enabled in /admin/plugins, nothing is here. -->
-    {isOn('announcement-bar') && announcementMessage && (
+    {announcementShow && (
       <aside class="announcement-strip" aria-label="اطلاعیه تخفیف">
         <div class="container announcement-inner">
           <span class="announcement-text">
@@ -593,8 +664,16 @@ const whatsappHref = whatsappPhone
       }
 
       if (btn && drawer) {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const isOpen = !drawer.hidden && drawer.style.display !== 'none';
+          /* Panel rules live in the deferred sheet: wait for it (bounded)
+             so the drawer never opens unstyled. */
+          if (!isOpen && window.__loadDeferredCss) {
+            await Promise.race([
+              window.__loadDeferredCss(),
+              new Promise((resolve) => setTimeout(resolve, 400)),
+            ]);
+          }
           setDrawer(!isOpen);
         });
 
@@ -778,8 +857,19 @@ const whatsappHref = whatsappPhone
           }
         }
 
-        fab.addEventListener('click', function () {
-          setOpen(drawer.hidden);
+        fab.addEventListener('click', async function () {
+          const opening = drawer.hidden;
+          /* Panel rules live in the deferred sheet: wait for it (bounded)
+             so the basket never opens unstyled. */
+          if (opening && window.__loadDeferredCss) {
+            await Promise.race([
+              window.__loadDeferredCss(),
+              new Promise(function (resolve) {
+                setTimeout(resolve, 400);
+              }),
+            ]);
+          }
+          setOpen(opening);
         });
         if (closeBtn)
           closeBtn.addEventListener('click', function () {
@@ -808,7 +898,7 @@ const whatsappHref = whatsappPhone
         });
 
         // Any page may add a service: dispatch `tl:basket-add` { id, name, price }
-        window.addEventListener('tl:basket-add', function (e) {
+        window.addEventListener('tl:basket-add', async function (e) {
           const d = e.detail || {};
           if (!d.id || !d.name) return;
           const items = read();
@@ -821,6 +911,14 @@ const whatsappHref = whatsappPhone
           items.push({ id: d.id, name: d.name, price: Number(d.price) || 0 });
           write(items);
           render();
+          if (window.__loadDeferredCss) {
+            await Promise.race([
+              window.__loadDeferredCss(),
+              new Promise(function (resolve) {
+                setTimeout(resolve, 400);
+              }),
+            ]);
+          }
           setOpen(true);
         });
 

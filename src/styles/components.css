@@ -58,84 +58,13 @@
   transform: none;
 }
 
-.btn--primary {
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-}
-
-.btn--primary:hover {
-  background: var(--color-ink-bg-soft);
-  box-shadow: var(--shadow-md);
-}
-
-.btn--accent {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--accent:hover {
-  background: var(--color-primary-strong);
-  box-shadow: var(--shadow-md);
-}
-
-.btn--outline {
-  border-color: var(--color-border-strong);
-  background: transparent;
-  color: var(--color-ink);
-}
-
-.btn--outline:hover {
-  border-color: var(--color-ink);
-  background: var(--color-surface);
-}
-
-.btn--ghost {
-  color: var(--color-ink-soft);
-}
-
-.btn--ghost:hover {
-  background: var(--color-surface-muted);
-}
-
-.btn--danger {
-  background: var(--color-danger);
-  color: #fff;
-}
-
-.btn--danger:hover {
-  filter: brightness(0.94);
-}
-
 /* The small variant stays visually small by SHRINKING ITS PADDING,
    not by dropping below the 44px floor — shrinking the target is the
    failure mode WCAG 2.5.8 exists to prevent. */
-.btn--sm {
-  padding: 0.35em 1.1em;
-  font-size: var(--text-body-sm);
-  min-block-size: var(--tap-target-min, 44px);
-}
-
-.btn--lg {
-  padding: 0.95em 2.1em;
-  font-size: var(--text-body-lg);
-}
-
-.btn--block {
-  inline-size: 100%;
-}
 
 /* Icon-only button. Both axes are floored: a 44px-tall / 20px-wide X
    is still an unhittable target. `aspect-ratio` keeps it square when
    the caller only sets one dimension. */
-.btn--icon {
-  inline-size: var(--tap-target-min, 44px);
-  min-inline-size: var(--tap-target-min, 44px);
-  block-size: var(--tap-target-min, 44px);
-  min-block-size: var(--tap-target-min, 44px);
-  aspect-ratio: 1;
-  padding: 0;
-  border-radius: var(--radius-full);
-}
 
 .btn.is-loading {
   pointer-events: none;
@@ -153,11 +82,6 @@
   border-block-start-color: transparent;
   color: var(--color-on-primary);
   animation: spin 0.7s linear infinite;
-}
-
-.btn--outline.is-loading::after,
-.btn--ghost.is-loading::after {
-  color: var(--color-ink);
 }
 
 @keyframes spin {
@@ -181,23 +105,6 @@
 .field {
   display: grid;
   gap: var(--space-2);
-}
-
-.field__label {
-  font-size: var(--text-body-sm);
-  font-weight: 600;
-  color: var(--color-ink-soft);
-}
-
-.field__hint {
-  font-size: var(--text-caption);
-  color: var(--color-text-secondary);
-}
-
-.field__error {
-  font-size: var(--text-caption);
-  color: var(--color-danger);
-  font-weight: 600;
 }
 
 .input,
@@ -252,23 +159,6 @@
     border-color var(--motion-normal) var(--ease-out);
 }
 
-.card--interactive:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-border-strong);
-}
-
-.card--flush {
-  padding: 0;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card--interactive:hover {
-    transform: none;
-  }
-}
-
 /* ── Badges / status pills ─────────────────────────────────── */
 
 .badge {
@@ -291,71 +181,9 @@
   background: currentColor;
 }
 
-.badge--pending {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-.badge--confirmed {
-  background: var(--color-info-soft);
-  color: var(--color-info);
-}
-.badge--completed {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-.badge--cancelled,
-.badge--rejected,
-.badge--no_show {
-  background: var(--color-surface-sunken);
-  color: var(--color-text-secondary);
-}
-.badge--danger {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
-}
-.badge--neutral {
-  background: var(--color-surface-muted);
-  color: var(--color-ink-soft);
-}
-
 /* ── Segmented control (male / female etc.) ────────────────── */
 
-.segmented {
-  display: inline-flex;
-  padding: 4px;
-  gap: 4px;
-  background: var(--color-surface-muted);
-  border-radius: var(--radius-full);
-}
-
-.segmented__option {
-  padding: 0.5em 1.4em;
-  border-radius: var(--radius-full);
-  font-size: var(--text-body-sm);
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  transition:
-    background-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out),
-    box-shadow var(--motion-fast) var(--ease-out);
-}
-
-.segmented__option[aria-pressed='true'],
-.segmented__option.is-active {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-sm);
-}
-
 /* ── Tables (admin) ────────────────────────────────────────── */
-
-.table-wrap {
-  inline-size: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
 
 .table {
   inline-size: 100%;
@@ -402,22 +230,6 @@
   color: var(--color-text-secondary);
 }
 
-.empty-state__icon {
-  inline-size: 44px;
-  block-size: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-muted);
-  color: var(--color-primary-strong);
-}
-
-.empty-state__title {
-  font-weight: 700;
-  color: var(--color-ink);
-  font-size: var(--text-h-md);
-}
-
 .skeleton {
   border-radius: var(--radius-md);
   background: linear-gradient(
@@ -461,39 +273,7 @@
   line-height: 1.7;
 }
 
-.alert--error {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
-}
-.alert--success {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-.alert--warning {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-.alert--info {
-  background: var(--color-info-soft);
-  color: var(--color-info);
-}
-
 /* ── Toasts ────────────────────────────────────────────────── */
-
-.toast-region {
-  position: fixed;
-  inset-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  z-index: 90;
-  display: grid;
-  gap: var(--space-2);
-  inline-size: min(92vw, 420px);
-}
-
-[dir='rtl'] .toast-region {
-  transform: translateX(50%);
-}
 
 .toast {
   display: flex;
@@ -506,13 +286,6 @@
   box-shadow: var(--shadow-lg);
   font-size: var(--text-body-sm);
   animation: toast-in var(--motion-normal) var(--ease-spring);
-}
-
-.toast--success {
-  background: var(--color-success);
-}
-.toast--error {
-  background: var(--color-danger);
 }
 
 @keyframes toast-in {
@@ -620,26 +393,4 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-}
-
-.steps__bar {
-  flex: 1;
-  block-size: 3px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-sunken);
-  overflow: hidden;
-}
-
-.steps__bar.is-done {
-  background: var(--color-primary);
-}
-
-.steps__label {
-  font-size: var(--text-caption);
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.steps__label.is-active {
-  color: var(--color-ink);
 }

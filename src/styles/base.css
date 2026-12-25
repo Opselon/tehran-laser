@@ -149,11 +149,6 @@ hr {
   margin-inline: auto;
 }
 
-.container--narrow {
-  inline-size: min(100% - 2 * var(--space-4), var(--container-narrow));
-  margin-inline: auto;
-}
-
 .section {
   padding-block: var(--space-8);
 }
@@ -168,25 +163,11 @@ hr {
   margin-block-start: var(--space-4);
 }
 
-.stack--sm > * + * {
-  margin-block-start: var(--space-2);
-}
-
-.stack--lg > * + * {
-  margin-block-start: var(--space-6);
-}
-
 .cluster {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
-}
-
-.grid-auto {
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
 /* ── Text helpers ──────────────────────────────────────────── */
@@ -203,18 +184,6 @@ hr {
    Persian word reads as letters falling apart. 0.06em is enough to
    register as "label" without breaking the joins, and the utility
    is meant for Latin/uppercase micro-copy in the first place. */
-.tracking-latin {
-  letter-spacing: -0.01em;
-}
-
-.tracking-label {
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-.tracking-normal {
-  letter-spacing: normal;
-}
 
 /* Numeral handling.
    `tnum` pins every digit to the same advance, which is what makes
@@ -222,31 +191,17 @@ hr {
    glyph design, so Persian digits stay Persian.
    `pnum` is the prose default (see body) — proportional digits read
    better in running sentences. */
-.tnum,
 .tabular-nums {
   font-variant-numeric: var(--numeric-tabular);
   font-feature-settings: 'tnum', 'kern';
-}
-
-.pnum,
-.proportional-nums {
-  font-variant-numeric: proportional-nums;
-  font-feature-settings: 'pnum', 'kern';
 }
 
 /* Vazirmatn's Persian numeral forms + the joining-aware kerning,
    for text that mixes Persian digits with Latin ones (e.g.
    «۱۵٪ تخفیف»). Applying ss01 without pnum is what made mixed
    strings look like two different typefaces. */
-.persian-numerals {
-  font-feature-settings: 'ss01', 'kern', 'pnum';
-}
 
 /* Digits are never allowed to break to the next line mid-number. */
-.num-nowrap {
-  white-space: nowrap;
-  font-variant-numeric: var(--numeric-tabular);
-}
 
 /* ── Tap-target floor (WCAG 2.5.8 Target Size Minimum) ─────────
    Applies to the real interactive PRIMITIVES, not to inline links
@@ -254,7 +209,7 @@ hr {
    sentence, and floor-ing those would turn every paragraph into a
    44px-tall block.
    Why a global floor as well as per-class rules: the per-class
-   rules live in public.css where a page-level <style> block can
+   rules live in public.css where a page-level \3c style> block can
    override them (specificity ties resolve to the later sheet), so a
    floor on the element primitives is the backstop. */
 button,
@@ -284,12 +239,6 @@ summary {
   text-transform: uppercase;
 }
 
-.lede {
-  font-size: var(--text-body-lg);
-  color: var(--color-text-secondary);
-  line-height: 1.9;
-}
-
 .muted {
   color: var(--color-text-secondary);
 }
@@ -300,37 +249,7 @@ summary {
   line-height: var(--leading-snug);
 }
 
-.on-ink {
-  color: var(--color-on-ink);
-}
-
-.on-ink .muted,
-.on-ink .lede {
-  color: var(--color-on-ink-muted);
-}
-
-.section--ink {
-  background: var(--color-ink-bg);
-  color: var(--color-on-ink);
-}
-
-.section--muted {
-  background: var(--color-surface-muted);
-}
-
 /* ── Accessibility ─────────────────────────────────────────── */
-
-.visually-hidden {
-  position: absolute !important;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
 
 .skip-link {
   position: absolute;

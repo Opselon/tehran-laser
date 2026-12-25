@@ -51,10 +51,16 @@ describe('homepage section gates', () => {
     // use the single-expression form, section gates the parenthesised block.
     const gates = [...homepage.matchAll(/isOn\('([a-z0-9-]+)'\)/g)].map((m) => m[1]);
     expect(gates.length).toBeGreaterThan(0);
-    for (const key of gates) {
-      const at = homepage.indexOf(`isOn('${key}')`);
-      expect(at, `${key} gate missing`).toBeGreaterThan(-1);
-      expect(homepage.slice(at, at + 40)).toContain('&&');
+    for (const key of new Set(gates)) {
+      /* A key may also be read for its module stylesheet link
+         (extraModuleCss ternary); at least one read must be the markup
+         gate with &&. */
+      const occurrences = [...homepage.matchAll(new RegExp(`isOn\\('${key}'\\)`, 'g'))];
+      expect(occurrences.length, `${key} gate missing`).toBeGreaterThan(0);
+      expect(
+        occurrences.some((m) => homepage.slice(m.index, m.index + 40).includes('&&')),
+        `${key} has no && markup gate`,
+      ).toBe(true);
     }
   });
 });

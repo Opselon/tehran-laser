@@ -49,8 +49,7 @@ body {
   box-sizing: border-box;
 }
 
-.container-sm,
-.container--narrow {
+.container-sm {
   max-width: 860px;
 }
 
@@ -60,9 +59,6 @@ body {
 }
 .text-left {
   text-align: left;
-}
-.text-right {
-  text-align: right;
 }
 .font-bold,
 .bold {
@@ -77,27 +73,8 @@ body {
 .text-success {
   color: var(--color-success-deep) !important;
 }
-.text-2xl {
-  font-size: 1.6rem;
-}
-.text-xl {
-  font-size: 1.3rem;
-}
-.text-lg {
-  font-size: 1.15rem;
-}
 .small {
   font-size: 0.85rem;
-}
-.leading-relaxed {
-  line-height: 1.9;
-}
-
-.mb-0 {
-  margin-bottom: 0 !important;
-}
-.mb-1 {
-  margin-bottom: 4px !important;
 }
 .mb-2 {
   margin-bottom: 8px !important;
@@ -110,10 +87,6 @@ body {
 }
 .mb-5 {
   margin-bottom: 36px !important;
-}
-
-.mt-1 {
-  margin-top: 4px !important;
 }
 .mt-2 {
   margin-top: 8px !important;
@@ -128,44 +101,10 @@ body {
   margin-top: 36px !important;
 }
 
-.my-4 {
-  margin-top: 24px !important;
-  margin-bottom: 24px !important;
-}
-.my-5 {
-  margin-top: 36px !important;
-  margin-bottom: 36px !important;
-}
-
-.ml-2 {
-  margin-left: 8px !important;
-}
-.mr-2 {
-  margin-right: 8px !important;
-}
-.mr-auto {
-  margin-right: auto !important;
-}
-.ml-auto {
-  margin-left: auto !important;
-}
-
-.p-4 {
-  padding: 24px !important;
-}
-.py-5 {
-  padding-top: 40px !important;
-  padding-bottom: 40px !important;
-}
-
 /* ── Luxury Buttons ── */
 .btn,
-.btn--primary,
 .btn-primary,
-.btn--outline,
-.btn-outline,
-.btn--ghost,
-.btn-ghost {
+.btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,8 +120,7 @@ body {
 }
 
 .btn,
-.btn-primary,
-.btn--primary {
+.btn-primary {
   background-color: #0f766e;
   background-image: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   color: #ffffff !important;
@@ -192,8 +130,7 @@ body {
   box-shadow: 0 4px 14px rgba(17, 94, 89, 0.22);
 }
 
-.btn-primary:hover,
-.btn--primary:hover {
+.btn-primary:hover {
   background-color: #115e59;
   background: linear-gradient(135deg, #115e59 0%, #115e59 100%);
   border-color: #115e59;
@@ -201,8 +138,7 @@ body {
   box-shadow: 0 8px 22px rgba(17, 94, 89, 0.32);
 }
 
-.btn-outline,
-.btn--outline {
+.btn-outline {
   background: #ffffff;
   color: var(--color-ink) !important;
   border: 1.5px solid var(--color-border-strong);
@@ -210,43 +146,24 @@ body {
   font-size: 0.95rem;
 }
 
-.btn-outline:hover,
-.btn--outline:hover {
+.btn-outline:hover {
   border-color: var(--color-primary);
   color: var(--color-primary-strong) !important;
   background: rgba(52, 211, 153, 0.06);
   transform: translateY(-1px);
 }
 
-.btn-ghost,
-.btn--ghost {
-  background: transparent;
-  color: var(--color-ink-soft) !important;
-  border: 1px solid transparent;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-}
-
-.btn-ghost:hover,
-.btn--ghost:hover {
-  background: var(--color-surface-muted);
-  color: var(--color-ink) !important;
-}
-
-.btn-sm,
-.btn--sm {
+.btn-sm {
   padding: 7px 16px;
   font-size: 0.85rem;
 }
 
-.btn-lg,
-.btn--lg {
+.btn-lg {
   padding: 14px 34px;
   font-size: 1.05rem;
 }
 
-.btn-block,
-.btn--block {
+.btn-block {
   width: 100%;
   display: flex;
 }
@@ -261,21 +178,6 @@ body {
   font-size: 0.775rem;
   font-weight: 700;
   line-height: 1.4;
-}
-
-.badge-primary {
-  background: var(--color-primary-soft);
-  color: var(--color-primary-strong);
-}
-
-.badge-success {
-  background: #e6f4ea;
-  color: #1b7a4b;
-}
-
-.badge-warning {
-  background: #fef7e0;
-  color: #b06000;
 }
 
 .badge-promo {
@@ -307,12 +209,6 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-}
-
-.alert-info {
-  background: #edf5fa;
-  border: 1px solid #c8e1f0;
-  color: #1c5274;
 }
 
 .alert-danger {
@@ -638,7 +534,6 @@ body {
 }
 
 /* ── Page Header Strip (Subpages) ── */
-.page-header-strip,
 .booking-page-header {
   padding: 50px 0 40px;
   background:
@@ -724,14 +619,6 @@ body {
   margin-bottom: 22px;
 }
 
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
-}
-
 .hero-title {
   font-size: clamp(2.1rem, 4.8vw, 3.4rem);
   font-weight: 800;
@@ -792,12 +679,6 @@ body {
 .metric-label {
   font-size: 0.825rem;
   color: var(--color-text-secondary);
-}
-
-.metric-divider {
-  width: 1px;
-  height: 32px;
-  background: var(--color-border);
 }
 
 /* ── Trust Strip Section ── */
@@ -1017,38 +898,6 @@ body.theme-dark-obsidian .section-subtitle {
   font-weight: 700;
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 22px;
-}
-
-.service-card {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.25s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.4);
-  box-shadow: var(--shadow-md);
-}
-
-.service-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
 .service-name {
   font-size: 1.15rem;
   font-weight: 700;
@@ -1067,89 +916,7 @@ body.theme-dark-obsidian .section-subtitle {
   white-space: nowrap;
 }
 
-.service-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin: 0 0 16px;
-  min-height: 42px;
-}
-
-.service-pricing-row {
-  border-top: 1px solid var(--color-border);
-  padding-top: 14px;
-  margin-bottom: 16px;
-}
-
-.price-details {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.price-label {
-  font-size: 0.825rem;
-  color: var(--color-text-secondary);
-}
-
-.price-amount {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--color-ink);
-}
-
-.service-card-actions {
-  margin-top: auto;
-}
-
 /* ── Services Table Page ── */
-.pricing-table-container {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.table-pricing {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.table-pricing th {
-  background: var(--color-surface-muted);
-  padding: 16px 20px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--color-ink);
-  text-align: right;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.table-pricing td {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--color-border-subtle);
-  font-size: 0.95rem;
-  vertical-align: middle;
-}
-
-.table-pricing tr:last-child td {
-  border-bottom: none;
-}
-
-.table-pricing tr:hover td {
-  background: var(--color-cream-subtle);
-}
-
-.service-link {
-  color: var(--color-ink);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.service-link:hover {
-  color: var(--color-primary-strong);
-}
 
 /* ── Service Detail Page ── */
 .service-detail-card {
@@ -1182,28 +949,9 @@ body.theme-dark-obsidian .section-subtitle {
   color: var(--color-ink-soft);
 }
 
-.pricing-highlight-box {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 22px 26px;
-}
-
-.pricing-tier-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 .tier-label {
   font-weight: 600;
   color: var(--color-ink);
-}
-
-.tier-val {
-  font-size: 1.3rem;
-  color: var(--color-primary-strong);
 }
 
 .promo-final-price {
@@ -1276,49 +1024,6 @@ body.theme-dark-obsidian .section-subtitle {
 }
 
 /* ── Why Us Section ── */
-.why-us-section {
-  padding: 70px 0;
-  background: var(--color-surface-muted);
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-}
-
-.feature-item {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  padding: 32px 28px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-}
-
-.feature-number {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  line-height: 1;
-  margin-bottom: 16px;
-  opacity: 0.85;
-}
-
-.feature-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0 0 10px;
-}
-
-.feature-desc {
-  font-size: 0.925rem;
-  color: var(--color-text-secondary);
-  line-height: 1.85;
-  margin: 0;
-}
 
 /* ── FAQ Section ── */
 .faq-section {
@@ -1394,11 +1099,7 @@ body.theme-dark-obsidian .section-subtitle {
   max-width: 820px;
 }
 
-.location-card,
-.clinic-info-card,
-.contact-address-card,
-.legal-content-card,
-.error-page-card {
+.location-card {
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: 24px;
@@ -1413,87 +1114,17 @@ body.theme-dark-obsidian .section-subtitle {
   margin: 8px 0 18px;
 }
 
-.location-address,
-.location-phone,
-.location-hours,
-.address-text,
-.address-details {
-  font-size: 0.975rem;
-  line-height: 2;
-  color: var(--color-ink-soft);
-  margin: 8px 0;
-}
-
-.location-phone a,
-.address-details a {
-  color: var(--color-primary-strong);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.location-actions,
-.map-actions-group {
+.location-actions {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 24px;
 }
 
-.clinic-highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.highlight-item {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 16px;
-  background: var(--color-surface-muted);
-  border-radius: 16px;
-}
-
-.highlight-icon {
-  font-size: 1.8rem;
-}
-
-.clinic-meta-list {
-  padding-right: 20px;
-  line-height: 2.2;
-}
-
 .contact-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
-}
-
-.contact-channel-card {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  padding: 28px 24px;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
-}
-
-.channel-icon {
-  font-size: 2.4rem;
-  margin-bottom: 12px;
-}
-
-.channel-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 8px;
-}
-
-.channel-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin: 0 0 20px;
 }
 
 /* ── Blog Sections ── */
@@ -1536,12 +1167,6 @@ body.theme-dark-obsidian .section-subtitle {
   color: var(--color-text-secondary);
   line-height: 1.8;
   margin: 12px 0 20px;
-}
-
-.read-more-link {
-  color: var(--color-primary-strong);
-  font-weight: 700;
-  text-decoration: none;
 }
 
 .article-container {
@@ -1616,12 +1241,6 @@ body.theme-dark-obsidian .section-subtitle {
   font-size: 1.8rem;
   font-weight: 800;
   margin: 16px 0 12px;
-}
-
-.error-desc {
-  max-width: 520px;
-  margin: 0 auto 28px;
-  line-height: 1.8;
 }
 
 .error-actions-group {
@@ -1773,13 +1392,11 @@ body.theme-dark-obsidian .section-subtitle {
   transform: translateY(-2px);
 }
 
-.card-radio,
 .card-checkbox {
   flex-shrink: 0;
   margin-top: 3px;
 }
 
-.radio-indicator,
 .checkbox-indicator {
   width: 24px;
   height: 24px;
@@ -1795,18 +1412,11 @@ body.theme-dark-obsidian .section-subtitle {
   color: transparent;
 }
 
-.radio-indicator {
-  border-radius: 50%;
-}
-
-.service-select-card:hover .radio-indicator,
 .service-select-card:hover .checkbox-indicator {
   border-color: #0f766e;
 }
 
-.service-select-card.selected .radio-indicator,
 .service-select-card.selected .checkbox-indicator,
-.radio-indicator.checked,
 .checkbox-indicator.checked {
   border-color: #0f766e !important;
   background: #0f766e !important;
@@ -2036,46 +1646,6 @@ body.theme-dark-obsidian .section-subtitle {
 }
 
 /* Selected Areas Recap in Step 2 */
-.selected-areas-recap {
-  background: #ffffff;
-  border: 1.5px solid var(--color-border);
-  border-radius: 16px;
-  padding: 16px 20px;
-}
-
-.recap-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0 0 12px;
-}
-
-.recap-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.recap-item {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 10px;
-  padding: 6px 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-}
-
-.recap-name {
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-.recap-price {
-  color: #735824;
-  font-weight: 600;
-}
 
 /* Duration Notice */
 .duration-info-notice {
@@ -2202,11 +1772,6 @@ body.theme-dark-obsidian .section-subtitle {
   transform: translateY(-2px);
 }
 
-.gender-icon {
-  font-size: 2.8rem;
-  margin-bottom: 12px;
-}
-
 .gender-title {
   font-size: 1.3rem;
   font-weight: 800;
@@ -2222,90 +1787,7 @@ body.theme-dark-obsidian .section-subtitle {
   color: #735824;
 }
 
-.gender-desc {
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin: 0 0 16px;
-}
-
-.gender-price-preview {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  padding: 8px 16px;
-  background: var(--color-surface-muted);
-  border-radius: 999px;
-  display: inline-block;
-}
-
-.gender-card.selected .gender-price-preview {
-  background: #0f766e;
-  color: #ffffff;
-}
-
 /* Date Grid */
-.dates-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.date-slot-card {
-  background: #ffffff;
-  border: 2px solid var(--color-border);
-  border-radius: 16px;
-  padding: 16px 8px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  outline: none;
-}
-
-.date-slot-card:hover {
-  border-color: #0f766e;
-  transform: translateY(-2px);
-}
-
-.date-slot-card.selected {
-  border-color: #0f766e !important;
-  background: linear-gradient(135deg, #0f766e 0%, #0f766e 100%) !important;
-  color: #ffffff !important;
-  box-shadow:
-    0 0 0 3px rgba(45, 212, 191, 0.3),
-    0 6px 16px rgba(17, 94, 89, 0.3) !important;
-  transform: translateY(-2px);
-}
-
-.date-weekday {
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-}
-
-.date-slot-card.selected .date-weekday {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.date-jalali {
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.date-slot-card.selected .date-jalali {
-  color: #ffffff !important;
-}
-
-.date-selected-check {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #ffffff;
-}
 
 /* Slots Grid */
 .slots-selection-grid {
@@ -2357,15 +1839,6 @@ body.theme-dark-obsidian .section-subtitle {
 .step-item.completed .step-title {
   color: #0f766e;
   font-weight: 600;
-}
-
-.empty-slots-box {
-  background: var(--color-surface-muted);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: 16px;
-  padding: 30px;
-  text-align: center;
-  color: var(--color-text-secondary);
 }
 
 /* Form Fields */
@@ -2532,12 +2005,6 @@ body.theme-dark-obsidian .section-subtitle {
   font-weight: 800;
   font-size: 1.2rem;
   color: var(--color-primary-strong);
-}
-
-.clinic-location-reminder {
-  font-size: 0.85rem;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
 }
 
 /* ── Site Footer ── */
@@ -2761,22 +2228,8 @@ body.theme-dark-obsidian .section-subtitle {
   animation: fadeIn 0.4s ease forwards;
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.5s ease forwards;
-}
-
 .animate-scale-in {
   animation: scaleIn 0.35s ease forwards;
-}
-
-.delay-1 {
-  animation-delay: 0.1s;
-}
-.delay-2 {
-  animation-delay: 0.2s;
-}
-.delay-3 {
-  animation-delay: 0.3s;
 }
 
 /* ── Responsive Queries ── */
@@ -2793,10 +2246,6 @@ body.theme-dark-obsidian .section-subtitle {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
   }
-
-  .dates-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 @media (max-width: 768px) {
@@ -2808,10 +2257,6 @@ body.theme-dark-obsidian .section-subtitle {
     gap: 16px;
     width: 100%;
     justify-content: space-around;
-  }
-
-  .metric-divider {
-    display: none;
   }
 
   .featured-promo-card {
@@ -2847,10 +2292,6 @@ body.theme-dark-obsidian .section-subtitle {
     grid-template-columns: 1fr;
   }
 
-  .dates-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   body {
     padding-bottom: 112px;
   }
@@ -2860,23 +2301,8 @@ body.theme-dark-obsidian .section-subtitle {
    MISSING PUBLIC COMPONENTS
    ───────────────────────────────────────────────────────────── */
 
-.text-body {
-  font-size: 1rem;
-  line-height: 1.9;
-  color: var(--color-text-secondary);
-}
-
 .booking-page-section {
   padding-block: 48px;
-}
-
-.clinic-cta-box,
-.faq-bottom-cta {
-  background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-surface) 100%);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  box-shadow: var(--shadow-sm);
 }
 
 .article-cover-wrapper {
@@ -2899,12 +2325,6 @@ body.theme-dark-obsidian .section-subtitle {
   margin: 0 0 18px;
 }
 
-.meta-dot::before {
-  content: '\2022';
-  margin-inline: 8px;
-  color: var(--color-border-strong);
-}
-
 .blog-card-body {
   padding: 20px 22px 4px;
   display: flex;
@@ -2924,50 +2344,6 @@ body.theme-dark-obsidian .section-subtitle {
   color: var(--color-text-secondary);
 }
 
-.service-care-guide {
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-}
-
-.service-detail-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.service-detail-actions > * {
-  flex: 1 1 220px;
-}
-
-.row-num {
-  width: 46px;
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.service-cell {
-  min-width: 200px;
-}
-
-.price-cell {
-  font-weight: 800;
-  color: var(--color-primary-strong);
-  white-space: nowrap;
-}
-
-.duration-cell,
-.male-cell {
-  white-space: nowrap;
-  color: var(--color-text-secondary);
-}
-
-.action-cell {
-  width: 130px;
-  text-align: left;
-}
-
 /* ─────────────────────────────────────────────────────────────
    PUBLIC RESPONSIVE UPGRADE LAYER
    ───────────────────────────────────────────────────────────── */
@@ -2979,26 +2355,7 @@ svg {
   max-width: 100%;
 }
 
-.pricing-table-container {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.pricing-table-container .table-pricing {
-  min-width: 680px;
-}
-
-@media (max-width: 1200px) {
-  .dates-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 @media (max-width: 992px) {
-  .dates-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .slots-selection-grid {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
@@ -3009,21 +2366,9 @@ svg {
     font-size: 1rem;
     line-height: 2;
   }
-
-  .service-detail-actions > * {
-    flex: 1 1 100%;
-  }
-
-  .action-cell {
-    width: auto;
-  }
 }
 
 @media (max-width: 576px) {
-  .dates-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .slots-selection-grid {
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
@@ -3038,18 +2383,6 @@ svg {
 
   .blog-card-title a {
     font-size: 1.1rem;
-  }
-
-  .clinic-cta-box,
-  .faq-bottom-cta,
-  .service-care-guide {
-    padding: 20px 16px;
-  }
-
-  .table-pricing th,
-  .table-pricing td {
-    padding: 13px 14px;
-    font-size: 0.87rem;
   }
 }
 
@@ -3170,20 +2503,6 @@ textarea:focus-visible,
   font-size: 0.95rem;
 }
 
-.success-check {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  background: var(--color-success-soft);
-  border: 2px solid var(--color-success);
-  color: var(--color-success);
-}
-
 .success-guidelines {
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border);
@@ -3259,33 +2578,6 @@ textarea:focus-visible,
   color: var(--color-primary-strong);
 }
 
-.discount-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--color-success-soft);
-  color: var(--color-success);
-  border: 1px solid var(--color-success);
-  border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.duration-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
-  border-radius: 999px;
-  padding: 3px 11px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .submit-booking-btn {
   min-width: 220px;
 }
@@ -3343,9 +2635,7 @@ textarea:focus-visible,
 @media (max-width: 767.98px) {
   .btn,
   .btn-lg,
-  .btn-sm,
-  .service-cta,
-  .booking-cta {
+  .btn-sm {
     white-space: normal;
     max-width: 100%;
     overflow-wrap: anywhere;
@@ -3499,11 +2789,6 @@ body.theme-dark-obsidian .hero-badge {
   box-shadow: 0 0 16px rgba(52, 211, 153, 0.15);
 }
 
-body.theme-dark-obsidian .gold-icon-glow {
-  color: #34d399;
-  filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.6));
-}
-
 body.theme-dark-obsidian .hero-title {
   color: #ffffff;
 }
@@ -3573,10 +2858,6 @@ body.theme-dark-obsidian .metric-label {
   color: #94a3b8;
   font-size: 0.825rem;
   line-height: 1.5;
-}
-
-body.theme-dark-obsidian .metric-divider {
-  background: rgba(52, 211, 153, 0.2);
 }
 
 /* ── Candela GentleMax Pro Showcase ── */
@@ -3751,10 +3032,6 @@ body.theme-dark-obsidian .services-section {
   box-sizing: border-box;
 }
 
-body.theme-dark-obsidian .services-section-desc {
-  color: #94a3b8;
-}
-
 body.theme-dark-obsidian .featured-promo-card {
   background: linear-gradient(135deg, #171b26 0%, #11131a 100%);
   border: 1.5px solid rgba(52, 211, 153, 0.4);
@@ -3809,19 +3086,6 @@ body.theme-dark-obsidian .discount-tag {
   color: #34d399;
 }
 
-body.theme-dark-obsidian .service-card {
-  background: rgba(18, 22, 31, 0.8);
-  border: 1px solid rgba(52, 211, 153, 0.2);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  box-sizing: border-box;
-}
-
-body.theme-dark-obsidian .service-card:hover {
-  border-color: rgba(52, 211, 153, 0.55);
-  box-shadow: 0 12px 30px rgba(52, 211, 153, 0.18);
-  transform: translateY(-4px);
-}
-
 body.theme-dark-obsidian .service-name {
   color: #ffffff;
 }
@@ -3830,22 +3094,6 @@ body.theme-dark-obsidian .duration-badge {
   background: var(--color-badge-surface);
   border: 1px solid rgba(52, 211, 153, 0.28);
   color: var(--on-badge-surface);
-}
-
-body.theme-dark-obsidian .service-desc {
-  color: #94a3b8;
-}
-
-body.theme-dark-obsidian .service-pricing-row {
-  border-top: 1px solid rgba(52, 211, 153, 0.15);
-}
-
-body.theme-dark-obsidian .price-label {
-  color: #94a3b8;
-}
-
-body.theme-dark-obsidian .price-amount {
-  color: #34d399;
 }
 
 /* ── Male Services Strip ── */
@@ -4226,10 +3474,6 @@ body.theme-dark-obsidian .site-footer {
   color: #94a3b8;
 }
 
-body.theme-dark-obsidian .footer-title {
-  color: #ffffff;
-}
-
 body.theme-dark-obsidian .footer-links a {
   color: #94a3b8;
 }
@@ -4255,8 +3499,7 @@ body.theme-dark-obsidian .footer-bottom {
 body.theme-dark-obsidian .services-section,
 body.theme-dark-obsidian .male-services-strip,
 body.theme-dark-obsidian .faq-section,
-body.theme-dark-obsidian .clinic-location-section,
-body.theme-dark-obsidian .why-us-section {
+body.theme-dark-obsidian .clinic-location-section {
   background: transparent;
 }
 
@@ -4296,10 +3539,6 @@ body.theme-dark-obsidian .loc-phone-link {
 body.theme-dark-obsidian .check-icon,
 body.theme-dark-obsidian .faq-toggle-icon {
   color: #34d399;
-}
-body.theme-dark-obsidian .feature-number {
-  color: #34d399;
-  opacity: 1;
 }
 body.theme-dark-obsidian .promo-features,
 body.theme-dark-obsidian .promo-features li {
@@ -4706,8 +3945,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
     align-items: stretch;
   }
 
-  .loc-map-btn,
-  .loc-book-btn {
+  .loc-map-btn {
     width: 100%;
     justify-content: center;
   }
@@ -4723,10 +3961,6 @@ body.theme-dark-obsidian .clinic-direct-contact a {
     box-sizing: border-box;
   }
 
-  body.theme-dark-obsidian .hero-trust-metrics .metric-divider {
-    display: none;
-  }
-
   .promo-content {
     flex-direction: column;
   }
@@ -4736,8 +3970,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
   .candela-features-grid,
   .trust-grid,
   .protocol-grid,
-  .testimonials-grid,
-  .services-grid {
+  .testimonials-grid {
     grid-template-columns: 1fr !important;
   }
 }
@@ -4797,7 +4030,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
    § TAP-TARGET CONFORMANCE (WCAG 2.5.8 Target Size Minimum)
    Placed LAST in this sheet on purpose. public.css is where the
    header/footer/table rules live, and the pages carry their own
-   <style> blocks loaded AFTER the shared sheets; a page rule that
+   \3c style> blocks loaded AFTER the shared sheets; a page rule that
    re-tightens one of these controls would otherwise win. Grouping
    the overrides here also makes the audit surface one contiguous
    block instead of 18 scattered declarations.
@@ -4890,7 +4123,6 @@ body.theme-dark-obsidian .clinic-direct-contact a {
 .btn-gold-primary,
 .nav-app-btn,
 .btn-text,
-.segmented__option,
 .drawer-actions .btn,
 .mobile-drawer-nav a,
 .mobile-drawer .btn {
@@ -4907,7 +4139,6 @@ body.theme-dark-obsidian .clinic-direct-contact a {
 /* Icon-only controls need the floor on BOTH axes, otherwise a 44px
    tall / 18px wide X is still unmissable-proof. */
 .btn-icon,
-.social-btn,
 .ig-copy-btn {
   min-inline-size: var(--tap-target-min);
 }
@@ -4970,25 +4201,15 @@ body.theme-dark-obsidian .clinic-direct-contact a {
    better and tabular ones look gappy (see base.css `body`).
    ───────────────────────────────────────────────────────────── */
 
-.price-amount,
 .price-unit,
 .price-val,
-.price-cell,
 .price-highlight,
-.price-details,
 .metric-val,
 .metric-item,
 .detail-value,
 .gpt-price,
-.gender-price-preview,
 .gender-price-table td,
-.gpt-cell-price,
-.stat-value,
-.stat-number,
 .kpi-value,
-.table-pricing td,
-.table-pricing th,
-.sheba-value-display,
 .highlight-ref {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum', 'kern';
@@ -4996,9 +4217,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
 
 /* A price must never break between the digits and the unit
    («۲٬۴۰۰٬۰۰۰ تومان») — that reads as two numbers. */
-.price-amount,
 .price-val,
-.price-cell,
 .gpt-price,
 .highlight-amount-row .price-highlight,
 .metric-val {
@@ -5009,8 +4228,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
    and give the ٪ a hair of breathing room, because Persian percent
    is a full separate glyph (not a mark) and collides with a
    tight-tracking digit baseline. */
-.price-unit,
-.price-label {
+.price-unit {
   font-variant-numeric: tabular-nums;
 }
 
