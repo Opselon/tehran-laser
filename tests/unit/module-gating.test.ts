@@ -96,10 +96,12 @@ describe('route-backed modules', () => {
   });
 
   it('a gate read failure falls back to rendering (never a blank page)', () => {
-    // try/catch around each route gate, default = enabled.
+    // Gate reads fail open: a rejected read defaults to enabled, whether
+    // written as try/catch or as a .catch returning true (wave 2 parallel
+    // fetch). Either way a D1 hiccup never blanks the route.
     for (const source of [bookingPage, blogIndex, blogPost]) {
-      expect(source).toMatch(/try \{[\s\S]{0,200}isModuleEnabled/);
-      expect(source).toContain('= true;');
+      expect(source).toMatch(/isModuleEnabled\(env\.DB, '[a-z-]+'\)\.catch\(/);
+      expect(source).toContain('return true;');
     }
   });
 });

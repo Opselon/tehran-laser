@@ -35,10 +35,11 @@ import type {
 import type { Device, PricingCategory, BookingStatus } from '../domain/booking/booking.types';
 import type { PriceRow } from '../domain/pricing/pricing';
 import type { HoursRow, ScheduleExceptionKind } from '../domain/schedule/availability';
+import { cachedPublic } from './public-data-cache';
 
 /* ── Settings ─────────────────────────────────────────────────── */
 
-export async function getPublicSettings(db: Queryable): Promise<PublicSettingsDto> {
+async function loadPublicSettings(db: Queryable): Promise<PublicSettingsDto> {
   const rows = await all<{ key: string; value: string }>(
     db,
     `SELECT key, value FROM settings WHERE scope = 'public'`,
@@ -79,7 +80,7 @@ interface RawPriceRow {
   currency: string;
 }
 
-export async function listPublicServices(db: Queryable): Promise<PublicServiceDto[]> {
+async function loadPublicServices(db: Queryable): Promise<PublicServiceDto[]> {
   const [services, prices] = await Promise.all([
     all<{
       id: string;
@@ -130,11 +131,12 @@ export async function listPublicServices(db: Queryable): Promise<PublicServiceDt
   }));
 }
 
-export async function findPublicServiceBySlug(
+async function loadPublicServiceBySlug(
   db: Queryable,
   slug: string,
 ): Promise<PublicServiceDto | null> {
-  const service = await one<{
+  /* One JOIN round-trip instead of service → prices sequentially (wave 2). */
+  const rows = await all<{
     id: string;
     name: string;
     slug: string;
@@ -142,24 +144,23 @@ export async function findPublicServiceBySlug(
     shortDescription: string | null;
     durationMinutes: number;
     featured: number;
+    pricingCategory: PricingCategory | null;
+    device: Device | null;
+    amount: number | null;
+    currency: string | null;
   }>(
     db,
-    `SELECT id, name, slug, description, short_description AS shortDescription,
-            duration_minutes AS durationMinutes, featured
-       FROM services
-      WHERE slug = ? AND active = 1`,
+    `SELECT s.id, s.name, s.slug, s.description,
+            s.short_description AS shortDescription,
+            s.duration_minutes AS durationMinutes, s.featured,
+            p.pricing_category AS pricingCategory, p.device, p.amount, p.currency
+       FROM services s
+       LEFT JOIN service_prices p ON p.service_id = s.id
+      WHERE s.slug = ? AND s.active = 1`,
     slug,
   );
+  const service = rows[0];
   if (!service) return null;
-
-  const prices = await all<RawPriceRow>(
-    db,
-    `SELECT service_id AS serviceId, pricing_category AS pricingCategory,
-            device, amount, currency
-       FROM service_prices
-      WHERE service_id = ?`,
-    service.id,
-  );
 
   return {
     name: service.name,
@@ -169,12 +170,14 @@ export async function findPublicServiceBySlug(
     durationMinutes: service.durationMinutes,
     featured: service.featured === 1,
     displayOrder: 0,
-    prices: prices.map((p) => ({
-      pricingCategory: p.pricingCategory,
-      device: p.device,
-      amount: p.amount,
-      currency: p.currency,
-    })),
+    prices: rows
+      .filter((r) => r.pricingCategory !== null && r.device !== null && r.amount !== null)
+      .map((r) => ({
+        pricingCategory: r.pricingCategory as PricingCategory,
+        device: r.device as Device,
+        amount: r.amount as number,
+        currency: r.currency as string,
+      })),
   };
 }
 
@@ -421,7 +424,7 @@ export async function findOccupiedSlotStarts(
 
 /* ── Blog ─────────────────────────────────────────────────────── */
 
-export async function listPublicBlogPosts(
+async function loadPublicBlogPosts(
   db: Queryable,
   limit = 10,
   cursor?: string,
@@ -465,7 +468,7 @@ export async function listPublicBlogPosts(
   return { items, nextCursor };
 }
 
-export async function findPublicBlogPostBySlug(
+async function loadPublicBlogPostBySlug(
   db: Queryable,
   slug: string,
 ): Promise<PublicBlogPostDto | null> {
@@ -551,7 +554,7 @@ export async function listAdminBlogPosts(
 
 /* ── FAQ ──────────────────────────────────────────────────────── */
 
-export async function listPublicFaq(db: Queryable): Promise<FaqItemDto[]> {
+async function loadPublicFaq(db: Queryable): Promise<FaqItemDto[]> {
   return all<FaqItemDto>(
     db,
     `SELECT id, question, answer, display_order AS displayOrder, active,
@@ -604,6 +607,46 @@ export async function findSeoOverride(
   );
   if (!row) return null;
   return { ...row, noindex: row.noindex === 1 };
+}
+
+/* ── Public read models, isolate-cached (wave 2 TTFB) ─────────────
+   60 s TTL, invalidated on every admin content write via the router's
+   purgePublicContent. See public-data-cache.ts for the staleness contract. */
+
+export function getPublicSettings(db: Queryable): Promise<PublicSettingsDto> {
+  return cachedPublic(db, 'settings:public', () => loadPublicSettings(db));
+}
+
+export function listPublicServices(db: Queryable): Promise<PublicServiceDto[]> {
+  return cachedPublic(db, 'services:public', () => loadPublicServices(db));
+}
+
+export function findPublicServiceBySlug(
+  db: Queryable,
+  slug: string,
+): Promise<PublicServiceDto | null> {
+  return cachedPublic(db, `service:${slug}`, () => loadPublicServiceBySlug(db, slug));
+}
+
+export function listPublicBlogPosts(
+  db: Queryable,
+  limit = 10,
+  cursor?: string,
+): Promise<Page<PublicBlogPostSummaryDto>> {
+  return cachedPublic(db, `blog:list:${limit}:${cursor ?? ''}`, () =>
+    loadPublicBlogPosts(db, limit, cursor),
+  );
+}
+
+export function findPublicBlogPostBySlug(
+  db: Queryable,
+  slug: string,
+): Promise<PublicBlogPostDto | null> {
+  return cachedPublic(db, `blog:post:${slug}`, () => loadPublicBlogPostBySlug(db, slug));
+}
+
+export function listPublicFaq(db: Queryable): Promise<FaqItemDto[]> {
+  return cachedPublic(db, 'faq:public', () => loadPublicFaq(db));
 }
 
 /* ── Customers ────────────────────────────────────────────────── */

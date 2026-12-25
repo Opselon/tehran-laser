@@ -28,6 +28,7 @@ import {
   type FeatureModuleRow,
 } from '../domain/features/state';
 import type { AdminModuleView, ModuleConfig, ModuleState } from '../domain/features/registry';
+import { cachedPublic, invalidatePublicDataCache } from './public-data-cache';
 
 /* ───────────────────────────── READS ────────────────────────────── */
 
@@ -39,8 +40,10 @@ async function readRows(db: Queryable): Promise<FeatureModuleRow[]> {
 }
 
 /** Effective state of every module (override > default), sorted for the hub. */
-export async function listModuleStates(db: Queryable): Promise<ModuleState[]> {
-  return mergeModuleStates(await readRows(db));
+export function listModuleStates(db: Queryable): Promise<ModuleState[]> {
+  /* Isolate-cached 60 s (wave 2 TTFB): every public page + the layout read
+     this map; persistModule/resetModule invalidate it on write. */
+  return cachedPublic(db, 'features:states', async () => mergeModuleStates(await readRows(db)));
 }
 
 /** key→state map, the shape SSR pages want for cheap `isOn('faq')` checks. */
@@ -51,13 +54,10 @@ export async function getModuleStateMap(db: Queryable): Promise<Map<string, Modu
 /** True when the module exists and is enabled. Unknown keys fail closed. */
 export async function isModuleEnabled(db: Queryable, key: string): Promise<boolean> {
   if (!isKnownModuleKey(key)) return false;
-  const row = await one<{ enabled: number }>(
-    db,
-    `SELECT enabled FROM feature_modules WHERE key = ?`,
-    key,
-  );
-  const def = getModuleDef(key)!;
-  return row ? row.enabled === 1 : def.defaultEnabled;
+  /* Same cached map the layout reads — the gate must not pay its own D1
+     round-trip on top of the layout's (wave 2 TTFB). */
+  const states = await listModuleStates(db);
+  return states.find((state) => state.key === key)?.enabled ?? getModuleDef(key)!.defaultEnabled;
 }
 
 /** Admin hub view: state + registry metadata + hasOverride. */
@@ -164,6 +164,7 @@ export async function persistModule(
     input.updatedBy,
   );
 
+  invalidatePublicDataCache(db);
   return {
     key,
     enabled,
@@ -176,5 +177,6 @@ export async function persistModule(
 export async function resetModule(db: Queryable, key: string): Promise<boolean> {
   if (!isKnownModuleKey(key)) return false;
   const result = await run(db, `DELETE FROM feature_modules WHERE key = ?`, key);
+  invalidatePublicDataCache(db);
   return (result.meta?.changes ?? 0) > 0;
 }

@@ -3,6 +3,7 @@ import {
   type EdgeCacheStore,
   isEdgeCacheable,
   isStorableResponse,
+  edgeCacheKey,
   readEdgeCache,
   writeEdgeCache,
 } from '../../src/lib/http/edge-cache';
@@ -86,10 +87,13 @@ describe('isEdgeCacheable', () => {
     expect(isEdgeCacheable(new Request('https://x.example/api/v1/blog'), path)).toBe(true);
   });
 
-  it('shares only canonical HTML and booking preselect variants', () => {
-    expect(isEdgeCacheable(new Request('https://x.example/?utm_source=ig'), '/')).toBe(false);
+  it('shares canonical HTML for marketing params and booking preselect variants', () => {
+    /* Wave 2: utm/gclid traffic renders byte-identical HTML, so it shares
+       the canonical entry (edgeCacheKey strips the params) instead of
+       bypassing the cache and always rendering cold. */
+    expect(isEdgeCacheable(new Request('https://x.example/?utm_source=ig'), '/')).toBe(true);
     expect(isEdgeCacheable(new Request('https://x.example/services?page=2'), '/services')).toBe(
-      false,
+      true,
     );
     expect(isEdgeCacheable(new Request('https://x.example/booking?service=chin'), '/booking')).toBe(
       true,
@@ -99,7 +103,25 @@ describe('isEdgeCacheable', () => {
         new Request('https://x.example/booking?service=chin&utm_source=ig'),
         '/booking',
       ),
-    ).toBe(false);
+    ).toBe(true);
+  });
+
+  it('canonicalises the cache key, keeping only booking preselect params', () => {
+    expect(edgeCacheKey(new URL('https://x.example/?utm_source=ig&gclid=1')).url).toBe(
+      'https://x.example/',
+    );
+    expect(edgeCacheKey(new URL('https://x.example/booking?utm_source=ig&service=chin')).url).toBe(
+      'https://x.example/booking?service=chin',
+    );
+    expect(edgeCacheKey(new URL('https://x.example/api/v1/blog')).url).toBe(
+      'https://x.example/api/v1/blog',
+    );
+  });
+
+  it('does not bypass the shared cache for non-session cookies', () => {
+    expect(
+      isEdgeCacheable(new Request(url, { headers: { cookie: '_ga=GA1.2.3; consent=yes' } }), '/'),
+    ).toBe(true);
   });
 
   it('refuses requests carrying a session cookie or an Authorization header', () => {

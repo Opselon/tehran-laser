@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Tehran Laser — premium clinic website, booking platform and admin control center (Astro SSR + Cloudflare Workers + D1)",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/build-route-css.mjs && astro dev",
+    "build": "node scripts/build-route-css.mjs && astro build",
     "preview": "astro preview",
     "typecheck": "astro sync && tsc --noEmit && astro check",
     "lint": "eslint .",
@@ -24,7 +24,8 @@
     "db:seed:admin": "node scripts/seed-dev-admin.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "hash:password": "node scripts/hash-password.mjs",
-    "ci:verify": "npm run lint && npm run format:check && npm audit --omit=dev --audit-level=high && npm run typecheck && npm test && npm run build"
+    "ci:verify": "npm run lint && npm run format:check && npm audit --omit=dev --audit-level=high && npm run typecheck && npm test && npm run build",
+    "css:routes": "node scripts/build-route-css.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -47,8 +48,11 @@
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^16.0.0",
+    "lightningcss": "^1.33.0",
+    "postcss": "^8.5.35",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.2",
+    "purgecss": "^9.1.0",
     "sharp": "^0.35.6",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.71.0",

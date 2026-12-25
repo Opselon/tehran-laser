@@ -57,6 +57,8 @@ export const PUBLIC_CACHE_PURGE_PATHS: readonly string[] = [
   '/faq',
   '/clinic',
   '/contact',
+  '/privacy',
+  '/terms',
   ...PUBLIC_API_CACHE_PATHS,
 ];
 
@@ -75,15 +77,11 @@ export function isEdgeCacheable(request: Request, pathname: string): boolean {
   if (request.method !== 'GET') return false;
   if (pathname.startsWith('/admin')) return false;
   const isApi = pathname.startsWith('/api');
-  if (!isApi) {
-    /* HTML query variants: marketing params (?utm_…) would mint unpurgeable
-       cache keys for byte-identical renders, so only the canonical form and
-       the booking preselect params (which change the render) are shared. */
-    const params = [...new URL(request.url).searchParams.keys()];
-    const allowed =
-      pathname === '/booking' ? new Set(['service', 'device', 'category']) : new Set<string>();
-    if (params.some((key) => !allowed.has(key))) return false;
-  }
+  /* HTML query variants: marketing params (?utm_…, gclid, fbclid) render
+     byte-identical HTML, so they share the canonical cache entry instead of
+     bypassing it (wave 2: ad/social traffic was always cold). Only the
+     booking preselect params change the render and stay in the key; see
+     edgeCacheKey, which strips everything else. */
   if (isApi) {
     // Only the JSON allowlist above is ever shared; everything else (health,
     // availability, mutations, admin) still goes straight to its handler.
@@ -93,8 +91,11 @@ export function isEdgeCacheable(request: Request, pathname: string): boolean {
     if (new URL(request.url).search !== '') return false;
   }
   // A session cookie means the render can be personalised (the clinic greeting,
-  // the basket, an admin preview) — never share it.
-  if (request.headers.has('cookie') || request.headers.has('authorization')) return false;
+  // the basket, an admin preview) — never share it. Any *other* cookie
+  // (analytics, consent) does not change the render and must not bypass the
+  // shared cache (wave 2).
+  const cookie = request.headers.get('cookie') || '';
+  if (/(?:^|;\s*)tl_session=/.test(cookie) || request.headers.has('authorization')) return false;
   // Hard reload / DevTools "disable cache": bypass the read so a deploy is
   // immediately visible instead of after the TTL.
   if ((request.headers.get('cache-control') || '').includes('no-cache')) return false;
@@ -134,7 +135,17 @@ export function getEdgeCacheStore(): EdgeCacheStore | null {
 }
 
 export function edgeCacheKey(url: URL): Request {
-  return new Request(url.toString(), { method: 'GET' });
+  /* Canonical key: marketing params never mint their own entries. Booking
+     preselect params change the render, so exactly those survive. */
+  const key = new URL(url.toString());
+  if (!key.pathname.startsWith('/api')) {
+    const allowed =
+      key.pathname === '/booking' ? new Set(['service', 'device', 'category']) : new Set<string>();
+    for (const param of [...key.searchParams.keys()]) {
+      if (!allowed.has(param)) key.searchParams.delete(param);
+    }
+  }
+  return new Request(key.toString(), { method: 'GET' });
 }
 
 /** Returns the stored page, or null when there is nothing to serve. */

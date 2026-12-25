@@ -27,7 +27,7 @@ import {
   type CustomerErrors,
   type QuoteTotals,
 } from './booking-shared';
-import './booking-wizard.css';
+/* booking-wizard.css ships inside the per-route sheet (build-route-css). */
 
 interface BookingWizardProps {
   initialServices?: PublicServiceDto[] | undefined;

@@ -25,30 +25,29 @@ import {
   toStateMap,
 } from '../domain/features/state';
 import { createFAQPageSchema, createBreadcrumbSchema } from '../lib/seo';
-import '../styles/index.css';
 
-// Fetch public services and FAQs server-side for instant SEO & zero JS dependence (§3, §31, §191)
-let services: Awaited<ReturnType<typeof listPublicServices>> = [];
-let faqs: Awaited<ReturnType<typeof listFaqItems>> = [];
-
-try {
-  [services, faqs] = await Promise.all([listPublicServices(env.DB), listFaqItems(env.DB)]);
-} catch (e) {
-  console.error('SSR homepage data fetch failure:', e);
-}
-
-/* ── Feature modules (the plugin gate) ───────────────────────────────────────
-   A section renders only when its module is enabled in the plugin hub. If D1
-   cannot be read we fall back to the REGISTRY DEFAULTS rather than an empty
-   map: a transient DB error must never blank the clinic's marketing page, and
-   those defaults are exactly the state a fresh install ships with. */
-let moduleStates: Map<string, ReturnType<typeof mergeModuleStates>[number]>;
-try {
-  moduleStates = await getModuleStateMap(env.DB);
-} catch (e) {
-  console.error('SSR homepage feature-state fetch failure:', e);
-  moduleStates = toStateMap(mergeModuleStates([]));
-}
+/* One parallel round for every homepage read model (wave 2 TTFB: this used
+   to be five sequential D1 rounds — services+faq → modules → journal →
+   settings → layout modules). Each model keeps its own fallback so one
+   failing read never blanks the page; the journal strip still renders only
+   when its module is on, it is just fetched in the same round. */
+const settled = async <T,>(label: string, load: Promise<T>, fallback: T): Promise<T> => {
+  try {
+    return await load;
+  } catch (e) {
+    console.error(`SSR homepage ${label} fetch failure:`, e);
+    return fallback;
+  }
+};
+const [services, faqs, moduleStates, journalPage, publicSettings] = await Promise.all([
+  settled('services', listPublicServices(env.DB), []),
+  settled('faq', listFaqItems(env.DB), []),
+  /* Registry defaults on failure: a transient DB error must never blank the
+     clinic's marketing page. */
+  settled('feature-state', getModuleStateMap(env.DB), toStateMap(mergeModuleStates([]))),
+  settled('journal', listPublicBlogPosts(env.DB, 3), { items: [], nextCursor: null }),
+  settled('settings', getPublicSettings(env.DB), {} as Record<string, string>),
+]);
 const isOn = (key: string) => isModuleOn(moduleStates, key);
 
 const pricingCfg = enabledConfig(moduleStates, 'pricing-table');
@@ -61,18 +60,7 @@ const igModuleCfg = enabledConfig(moduleStates, 'instagram-hub');
 const str = (value: unknown, fallback = ''): string =>
   typeof value === 'string' && value.trim() !== '' ? value : fallback;
 
-/* ── Journal strip data (module `content-blog`) ──────────────────────────────
-   Read only when the module is on: a disabled blog must not pay a D1 query, and
-   a read failure renders no strip rather than a section of empty cards. */
-let journalPosts: Awaited<ReturnType<typeof listPublicBlogPosts>>['items'] = [];
-if (isModuleOn(moduleStates, 'content-blog')) {
-  try {
-    const page = await listPublicBlogPosts(env.DB, 3);
-    journalPosts = page.items.slice(0, 3);
-  } catch (e) {
-    console.error('SSR homepage journal fetch failure:', e);
-  }
-}
+const journalPosts = isModuleOn(moduleStates, 'content-blog') ? journalPage.items.slice(0, 3) : [];
 
 // Fallback FAQs if database is empty
 const activeFaqs = faqs && faqs.length > 0 ? faqs : defaultFaqs;
@@ -121,15 +109,6 @@ const priceRows: PriceRowView[] = services.map((s) => {
 });
 
 // ── Instagram preview data (owner-requested homepage section) ────────────────
-// Public settings only; every value is validated before it reaches an href so
-// a malformed admin entry can never inject a scheme or markup.
-let publicSettings: Record<string, string> = {};
-try {
-  publicSettings = await getPublicSettings(env.DB);
-} catch (e) {
-  console.error('SSR homepage settings fetch failure:', e);
-}
-
 const ig = resolveInstagram(igModuleCfg, publicSettings);
 const igHandle = ig.handle;
 const igProfileUrl = ig.profileUrl;

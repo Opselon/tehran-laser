@@ -5,24 +5,30 @@ import { findPublicBlogPostBySlug, listPublicBlogPosts } from '../../server/repo
 import { isModuleEnabled } from '../../server/features';
 
 /* Plugin gate: a disabled blog module takes its article routes with it. */
-let blogEnabled = true;
-try {
-  blogEnabled = await isModuleEnabled(env.DB, 'content-blog');
-} catch (e) {
-  console.error('blog module gate read failed:', e);
-}
+const slugParam = Astro.params.slug;
+/* Gate + post + related in one round (wave 2 TTFB); none depends on another. */
+const [blogEnabled, postResult, relatedPage] = await Promise.all([
+  isModuleEnabled(env.DB, 'content-blog').catch((e) => {
+    console.error('blog module gate read failed:', e);
+    return true;
+  }),
+  slugParam ? findPublicBlogPostBySlug(env.DB, slugParam) : Promise.resolve(null),
+  listPublicBlogPosts(env.DB, 6).catch((e) => {
+    console.error('Failed to load related posts:', e);
+    return null;
+  }),
+]);
 if (!blogEnabled) return Astro.rewrite('/404');
 import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { createArticleSchema, createBreadcrumbSchema } from '../../lib/seo';
 import Icon from '../../components/ui/Icon.astro';
 import CoverPicture from '../../components/public/CoverPicture.astro';
 import { coverVariants } from '../../lib/content/blog-presenter';
-import '../../styles/blog-slug.css';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/blog');
 
-const post = await findPublicBlogPostBySlug(env.DB, slug);
+const post = postResult;
 if (!post) return Astro.rewrite('/404');
 
 /**
@@ -46,13 +52,7 @@ function cspSafeCover(url: string | null | undefined): string | undefined {
 }
 
 // Related posts (same published set, exclude current)
-let related: Awaited<ReturnType<typeof listPublicBlogPosts>>['items'] = [];
-try {
-  const page = await listPublicBlogPosts(env.DB, 6);
-  related = page.items.filter((p) => p.slug !== post.slug).slice(0, 3);
-} catch (e) {
-  console.error('Failed to load related posts:', e);
-}
+const related = (relatedPage?.items ?? []).filter((p) => p.slug !== post.slug).slice(0, 3);
 
 const readingMinutes = Math.max(
   3,

@@ -37,19 +37,19 @@ describe('ux-v3: system layer is wired up', () => {
     expect(uxV3.length).toBeGreaterThan(20_000);
   });
 
-  it('is imported by PublicLayout AFTER the legacy and v2 layers', () => {
-    const imports =
-      publicLayout
-        .match(/import\s+['"][^'"]+\.css['"]/g)
-        ?.map((l) => l.replace(/import\s+['"]/, '').replace(/['"]$/, '')) ?? [];
-    expect(imports).toContain('../styles/ux-v3.css');
-    expect(imports.indexOf('../styles/ux-v3.css')).toBe(imports.length - 1);
+  it('layers AFTER the legacy and v2 layers in the per-route CSS build', () => {
+    /* Wave 2: PublicLayout no longer imports the system; the route-CSS
+       build concatenates the same layers in the same cascade order. */
+    const build = read('scripts/build-route-css.mjs');
+    const layers = [...build.matchAll(/'(src\/styles\/[a-z0-9-]+\.css)'/g)].map((m) => m[1]);
+    expect(publicLayout).toContain('routeCssHref(currentPath)');
+    expect(layers).toContain('src/styles/ux-v3.css');
     // The legacy layer must come first, or the system pass cannot refine it.
-    expect(imports.indexOf('../styles/public.css')).toBeLessThan(
-      imports.indexOf('../styles/site-v2.css'),
+    expect(layers.indexOf('src/styles/public.css')).toBeLessThan(
+      layers.indexOf('src/styles/site-v2.css'),
     );
-    expect(imports.indexOf('../styles/site-v2.css')).toBeLessThan(
-      imports.indexOf('../styles/ux-v3.css'),
+    expect(layers.indexOf('src/styles/site-v2.css')).toBeLessThan(
+      layers.indexOf('src/styles/ux-v3.css'),
     );
   });
 

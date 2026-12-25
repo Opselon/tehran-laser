@@ -6,3 +6,6 @@ node_modules
 coverage
 package-lock.json
 worker-configuration.d.ts
+
+# Generated per-route sheets (scripts/build-route-css.mjs)
+public/css/

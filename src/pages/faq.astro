@@ -6,7 +6,6 @@ import { env } from 'cloudflare:workers';
 import { listFaqItems } from '../server/repositories';
 import { createFAQPageSchema, createBreadcrumbSchema } from '../lib/seo';
 import { toPersianDigits } from '../lib/datetime/jalali';
-import '../styles/faq.css';
 
 // Fetch operational FAQs from D1 if available
 let dbFaqs: Awaited<ReturnType<typeof listFaqItems>> = [];

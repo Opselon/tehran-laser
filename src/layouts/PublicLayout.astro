@@ -1,15 +1,9 @@
 ---
-import '../styles/fonts.css';
-import '../styles/tokens.css';
-import '../styles/utilities.css';
-import '../styles/base.css';
-import '../styles/components.css';
-import '../styles/public.css';
-// v2 design layer — mobile-first, loaded last so it refines public.css.
-import '../styles/site-v2.css';
-// v3 UX system pass — one rhythm, control geometry, card language, focus and
-// motion layer for every public route. Loaded last: it refines, never breaks.
-import '../styles/ux-v3.css';
+/* Per-route purged stylesheet (wave 2 unused CSS): the design-system
+   sources are derived into one sheet per route by
+   scripts/build-route-css.mjs; importing them here shipped 192 KB with
+   82 % unused on every page. The <link> is emitted in <head> below. */
+import { routeCssHref } from '../lib/route-css';
 import Icon from '../components/ui/Icon.astro';
 import BrandMark from '../components/ui/BrandMark.astro';
 import SeoHead from '../components/ui/SeoHead.astro';
@@ -335,6 +329,10 @@ const whatsappHref = whatsappPhone
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {/* Last in <head>, where Astro used to inject the bundled sheets: the
+        inline critical style above must not win over the design system
+        (it sets a fallback font-family that would shadow Vazirmatn). */}
+    <link rel="stylesheet" href={routeCssHref(currentPath)} />
   </head>
   <body class:list={[theme === 'dark' ? 'theme-dark-obsidian' : '', bodyClass]}>
     <!-- WCAG 2.4.1 Bypass Blocks — first focusable element -->

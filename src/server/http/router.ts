@@ -94,6 +94,7 @@ import {
 import { createBooking, rescheduleBooking, transitionBooking } from '../booking';
 import { PUBLIC_CACHE_PURGE_PATHS, purgeEdgeRoutes } from '../../lib/http/edge-cache';
 import { listAdminModules, listModuleStates, persistModule, resetModule } from '../features';
+import { invalidatePublicDataCache } from '../public-data-cache';
 import { isKnownModuleKey } from '../../domain/features/registry';
 import { mergeModuleStates, publicModules } from '../../domain/features/state';
 import type { ModuleState } from '../../domain/features/registry';
@@ -114,6 +115,9 @@ import { localDateOf } from '../../lib/datetime/timezone';
  * Detail routes are appended by a caller that knows the slug.
  */
 async function purgePublicContent(request: Request, extra: readonly string[] = []): Promise<void> {
+  /* Data layer first: the next render in this isolate must re-read D1, not
+     re-cache the pre-write read models into the purged HTML slots. */
+  invalidatePublicDataCache(env.DB);
   const paths = [...new Set([...PUBLIC_CACHE_PURGE_PATHS, ...extra])];
   await purgeEdgeRoutes(new URL(request.url).origin, paths);
 }
@@ -692,7 +696,15 @@ export async function handleApiRequest(
       }
 
       await writeAuditLog(env.DB, auth.id, 'pricing.updated', 'service_price', serviceId);
-      await purgePublicContent(request);
+      const priced = await one<{ slug: string }>(
+        env.DB,
+        `SELECT slug FROM services WHERE id = ?`,
+        serviceId,
+      );
+      await purgePublicContent(
+        request,
+        priced ? [`/services/${priced.slug}`, `/api/v1/services/${priced.slug}`] : [],
+      );
       return ok({ serviceId, updated: true });
     }
 

@@ -6,26 +6,25 @@ import { isModuleEnabled } from '../../server/features';
 
 /* Plugin gate: the blog module can be switched off from the hub; the index then
    redirects home and its nav entry disappears (PublicLayout). */
-let blogEnabled = true;
-try {
-  blogEnabled = await isModuleEnabled(env.DB, 'content-blog');
-} catch (e) {
-  console.error('blog module gate read failed:', e);
-}
+/* Gate + posts in one round (wave 2 TTFB); the redirect still wins. */
+const [blogEnabled, postsResult] = await Promise.all([
+  isModuleEnabled(env.DB, 'content-blog').catch((e) => {
+    console.error('blog module gate read failed:', e);
+    return true;
+  }),
+  listPublicBlogPosts(env.DB, 24).catch((e) => {
+    console.error('Failed to load blog posts:', e);
+    return null;
+  }),
+]);
 if (!blogEnabled) return Astro.redirect('/', 307);
 import { formatJalaliDate, toPersianDigits } from '../../lib/datetime/jalali';
 import { cspSafeCover, readingMinutes } from '../../lib/content/blog-presenter';
 import { createBreadcrumbSchema } from '../../lib/seo';
 import Icon from '../../components/ui/Icon.astro';
 import CoverPicture from '../../components/public/CoverPicture.astro';
-import '../../styles/blog-index.css';
 
-let postsPage: Awaited<ReturnType<typeof listPublicBlogPosts>> = { items: [], nextCursor: null };
-try {
-  postsPage = await listPublicBlogPosts(env.DB, 24);
-} catch (e) {
-  console.error('Failed to load blog posts:', e);
-}
+const postsPage = postsResult ?? { items: [], nextCursor: null };
 
 const allPosts = postsPage.items;
 
