@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
 
   // Network first, falling back to cache for public content
   event.respondWith(
-    Promise.race([fetch(request),new Promise((_,rej)=>setTimeout(rej,3500))])
+    Promise.race([fetch(request), new Promise((_, rej) => setTimeout(rej, 3500))])
       .then((networkResponse) => {
         if (networkResponse.ok && networkResponse.type === 'basic') {
           const cloned = networkResponse.clone();

@@ -66,7 +66,10 @@ function applyPublicCache(response: Response, request: Request, pathname: string
   if (pathname.startsWith('/api') || pathname.startsWith('/admin')) return;
   if (response.status !== 200) return;
   if (response.headers.has('cache-control')) return;
-  response.headers.set('cache-control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400');
+  response.headers.set(
+    'cache-control',
+    'public, max-age=60, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400',
+  );
 }
 
 /* ── Edge HTML cache ─────────────────────────────────────────────────────────
@@ -141,15 +144,24 @@ export const onRequest = defineMiddleware(async (context, next) => {
   let response = await next();
   // First paint (Iran slow mobile): public HTML async CSS + inline critical
   // in layout; admin keeps render-blocking CSS.
-  if (!pathname.startsWith('/admin') && !pathname.startsWith('/api') &&
-      (response.headers.get('content-type') || '').includes('text/html')) {
+  if (
+    !pathname.startsWith('/admin') &&
+    !pathname.startsWith('/api') &&
+    (response.headers.get('content-type') || '').includes('text/html')
+  ) {
     const html = await response.text();
-    const asyncHtml = html.replace(/<link rel="stylesheet" href="([^"]+)">/g,
-      '<link rel="preload" as="style" href="$1" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="$1"></noscript>');
+    const asyncHtml = html.replace(
+      /<link rel="stylesheet" href="([^"]+)">/g,
+      '<link rel="preload" as="style" href="$1" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="$1"></noscript>',
+    );
     response = new Response(asyncHtml, response);
   }
-  if ((pathname.startsWith('/admin') || pathname.startsWith('/api') || context.request.method !== 'GET') &&
-      !response.headers.has('cache-control')) {
+  if (
+    (pathname.startsWith('/admin') ||
+      pathname.startsWith('/api') ||
+      context.request.method !== 'GET') &&
+    !response.headers.has('cache-control')
+  ) {
     response.headers.set('cache-control', 'private, no-store');
   }
   applySecurityHeaders(response);

@@ -281,8 +281,36 @@ const whatsappHref = whatsappPhone
         });
       }
     </script>
-    <style is:inline>html{background:#0a0b0d}body{margin:0;background:#0a0b0d;color:#f7f3ec;font-family:Vazirmatn,system-ui,sans-serif}img{max-width:100%;height:auto}.reveal{opacity:1!important;transform:none!important}html.js .reveal{opacity:0;transform:translateY(16px)}html.js .reveal.is-visible{opacity:1;transform:none}</style>
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <style is:inline>
+      html {
+        background: #0a0b0d;
+      }
+      body {
+        margin: 0;
+        background: #0a0b0d;
+        color: #f7f3ec;
+        font-family: Vazirmatn, system-ui, sans-serif;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      html.js .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      html.js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body class:list={[theme === 'dark' ? 'theme-dark-obsidian' : '', bodyClass]}>
     <!-- WCAG 2.4.1 Bypass Blocks — first focusable element -->

@@ -150,7 +150,10 @@ export async function writeEdgeCache(
     // truncated.
     const body = await response.clone().arrayBuffer();
     const headers = new Headers(response.headers);
-    headers.set('cache-control', `public, max-age=${EDGE_TTL_S}, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400`);
+    headers.set(
+      'cache-control',
+      `public, max-age=${EDGE_TTL_S}, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400`,
+    );
     headers.set('x-edge-cache', 'MISS');
     await store.put(edgeCacheKey(url), new Response(body, { status: 200, headers }));
   } catch {
