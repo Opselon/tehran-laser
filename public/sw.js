@@ -2,7 +2,7 @@
 // Offline strategy: cache static shell and public assets; NEVER allow offline booking
 // submissions to pretend success.
 
-const CACHE_NAME = 'tehran-laser-v2';
+const CACHE_NAME = 'tehran-laser-v3';
 const STATIC_ASSETS = [
   '/',
   '/services',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
 
   // Network first, falling back to cache for public content
   event.respondWith(
-    fetch(request)
+    Promise.race([fetch(request),new Promise((_,rej)=>setTimeout(rej,3500))])
       .then((networkResponse) => {
         if (networkResponse.ok && networkResponse.type === 'basic') {
           const cloned = networkResponse.clone();
