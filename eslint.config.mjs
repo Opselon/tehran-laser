@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      '.cloudflare/**',
       '.wrangler/**',
       'node_modules/**',
       'worker-configuration.d.ts',

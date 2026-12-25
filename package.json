@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tehran Laser \u2014 premium clinic website, booking platform and admin control center (Astro SSR + Cloudflare Workers + D1)",
+  "description": "Tehran Laser — premium clinic website, booking platform and admin control center (Astro SSR + Cloudflare Workers + D1)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -18,7 +18,7 @@
     "test:integration": "vitest run --config vitest.workers.config.ts",
     "test:watch": "vitest",
     "cf:types": "wrangler types",
-    "cf:deploy": "astro build && wrangler deploy",
+    "cf:deploy": "astro build && cf deploy --prebuilt",
     "db:migrate:local": "wrangler d1 migrations apply tehran-laser-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply tehran-laser-db --remote",
     "db:seed:admin": "node scripts/seed-dev-admin.mjs",
@@ -26,7 +26,7 @@
     "hash:password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/react": "^7.0.0",
     "@fontsource-variable/vazirmatn": "^5.3.0",
     "astro": "^7.5.2",
@@ -41,6 +41,7 @@
     "@types/node": "^26.6.4",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "cf": "^1.4.0",
     "eslint": "^10.12.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",

@@ -5,4 +5,4 @@
 - Worker: cache enabled cross_version=false، placement smart، observability logs+traces sampling1 redact_query_string، tags.
 - Zone: SSL Full Strict، min TLS1.2، HTTP/3 OFF (QUIC ایران/صفحه سفید)، Early Hints on، Browser TTL respect headers (0)، Rocket Loader off ماند.
 - هدرها: عمومی s-maxage=300 SWR=3600 stale-if-error=86400؛ ادمین/API/غیرGET private no-store؛ _astro immutable؛ عکس/آیکون SWR؛ sw.js v3 تایم‌اوت 3.5s.
-- دیپلوی: مسیر واحد موجود GitHub CI→CD (سکرت توکن از قبل هست، آخرین CD موفق 2026-12-17)؛ Cloudflare Builds وصل نشد تا دیپلوی تکراری نشود. مهاجرت D1 در CD عمداً دستی/انسانی است (یادداشت cd.yml) و دست نخورد.
+- دیپلوی: مسیر واحد Cloudflare Workers Builds (مهاجرت D1 + ‏cf deploy)؛ GitHub فقط CI — جزئیات docs/deploy-single-path-fa.md.
