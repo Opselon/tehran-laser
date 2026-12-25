@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tehran Laser — premium clinic website, booking platform and admin control center (Astro SSR + Cloudflare Workers + D1)",
+  "description": "Tehran Laser \u2014 premium clinic website, booking platform and admin control center (Astro SSR + Cloudflare Workers + D1)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -53,6 +53,7 @@
     "wrangler": "^4.175.0"
   },
   "overrides": {
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "domutils": "^4.0.3"
   }
 }
