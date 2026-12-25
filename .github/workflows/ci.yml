@@ -61,7 +61,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
-          name: dist-${{ github.sha }}
-          path: dist
+          name: build-output-${{ github.sha }}
+          path: .cloudflare/output
           retention-days: 7
           if-no-files-found: error
