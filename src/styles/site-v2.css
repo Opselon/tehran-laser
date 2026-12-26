@@ -2004,7 +2004,7 @@ body.theme-dark-obsidian .male-cta .btn {
   }
 }
 
-/* ── 11. Protocol + testimonials ───────────────────────────────────────── */
+/* ── 11. Protocol ───────────────────────────────────────── */
 body.theme-dark-obsidian .protocol-section {
   background: transparent;
   padding-block: 34px;
@@ -2062,88 +2062,6 @@ body.theme-dark-obsidian .step-desc {
   body.theme-dark-obsidian .protocol-grid {
     grid-template-columns: 1fr 1fr;
     gap: 14px;
-  }
-}
-
-body.theme-dark-obsidian .testimonials-section {
-  background: transparent;
-  padding-block: 34px;
-}
-
-body.theme-dark-obsidian .testimonials-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-body.theme-dark-obsidian .testimonial-card {
-  padding: 16px;
-  border-radius: var(--v2-r-md);
-  border: 1px solid var(--v2-line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent), var(--v2-surface);
-  box-shadow: none;
-}
-
-body.theme-dark-obsidian .testi-rating {
-  display: inline-flex;
-  gap: 2px;
-  color: var(--v2-gold);
-  margin-bottom: 8px;
-}
-
-body.theme-dark-obsidian .star-gold {
-  fill: currentColor;
-  color: var(--v2-gold);
-}
-
-body.theme-dark-obsidian .testi-quote {
-  color: var(--v2-ink);
-  font-size: 12.5px;
-  line-height: 2;
-  margin: 0 0 14px;
-}
-
-body.theme-dark-obsidian .testi-author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--v2-line);
-}
-
-body.theme-dark-obsidian .author-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--v2-gold-tint);
-  border: 1px solid rgba(232, 203, 143, 0.26);
-  color: var(--v2-gold);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-body.theme-dark-obsidian .author-name {
-  color: var(--v2-ink);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-body.theme-dark-obsidian .author-tag {
-  color: var(--v2-dim);
-  font-size: 11px;
-}
-
-@media (min-width: 700px) {
-  body.theme-dark-obsidian .testimonials-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  body.theme-dark-obsidian .testi-quote {
-    font-size: 13px;
   }
 }
 
@@ -3083,7 +3001,6 @@ body.theme-dark-obsidian .bc-current {
    its DOM or its SEO content. */
 body.theme-dark-obsidian .clinic-gallery-section,
 body.theme-dark-obsidian .protocol-section,
-body.theme-dark-obsidian .testimonials-section,
 body.theme-dark-obsidian .faq-section,
 body.theme-dark-obsidian .instagram-section,
 body.theme-dark-obsidian .site-footer {
@@ -3649,8 +3566,7 @@ body.theme-dark-obsidian .section-title {
 
 /* ── 22.5 Cards: lift on pointer, never on the scroll-reveal animation ─── */
 body.theme-dark-obsidian .trust-card,
-body.theme-dark-obsidian .candela-feature-card,
-body.theme-dark-obsidian .testimonial-card {
+body.theme-dark-obsidian .candela-feature-card {
   transition:
     border-color 0.25s var(--v2-ease),
     box-shadow 0.25s var(--v2-ease),
@@ -3658,8 +3574,7 @@ body.theme-dark-obsidian .testimonial-card {
 }
 
 body.theme-dark-obsidian .trust-card:hover,
-body.theme-dark-obsidian .candela-feature-card:hover,
-body.theme-dark-obsidian .testimonial-card:hover {
+body.theme-dark-obsidian .candela-feature-card:hover {
   border-color: rgba(232, 203, 143, 0.34);
   box-shadow:
     0 26px 50px -40px #000,
@@ -4040,7 +3955,6 @@ body.theme-dark-obsidian .section-header.text-center .section-title::after {
 }
 
 body.theme-dark-obsidian .trust-card,
-body.theme-dark-obsidian .testimonial-card,
 body.theme-dark-obsidian .ig-card,
 body.theme-dark-obsidian .faq-card {
   transition:
@@ -4051,7 +3965,6 @@ body.theme-dark-obsidian .faq-card {
 
 @media (hover: hover) and (pointer: fine) {
   body.theme-dark-obsidian .trust-card:hover,
-  body.theme-dark-obsidian .testimonial-card:hover,
   body.theme-dark-obsidian .ig-card:hover,
   body.theme-dark-obsidian .faq-card:hover {
     transform: translateY(-3px);
@@ -4107,7 +4020,6 @@ body.theme-dark-obsidian textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body.theme-dark-obsidian .btn-primary::after,
   body.theme-dark-obsidian .trust-card,
-  body.theme-dark-obsidian .testimonial-card,
   body.theme-dark-obsidian .ig-card,
   body.theme-dark-obsidian .faq-card,
   .wa-float {

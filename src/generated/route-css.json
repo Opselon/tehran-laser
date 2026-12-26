@@ -1,10 +1,10 @@
 {
   "routes": {
-    "home": "/css/home.9ecfb2500f.css",
+    "home": "/css/home.f41e28605f.css",
     "services": "/css/services.5086330621.css",
     "service-slug": "/css/service-slug.b2fcca222f.css",
-    "blog": "/css/blog.a2a19b8a6c.css",
-    "blog-slug": "/css/blog-slug.b3ff094280.css",
+    "blog": "/css/blog.63d3c08ea6.css",
+    "blog-slug": "/css/blog-slug.4fe867e377.css",
     "booking": "/css/booking.82822758df.css",
     "clinic": "/css/clinic.5b7a6c157e.css",
     "contact": "/css/contact.f756324653.css",
@@ -19,7 +19,7 @@
     "stat-band": "/css/module-stat-band.b2af9f5bec.css"
   },
   "deferred": {
-    "home": "/css/home-deferred.ff0eefbc96.css",
+    "home": "/css/home-deferred.0120eea9e8.css",
     "services": "/css/services-deferred.e997183499.css",
     "service-slug": "/css/service-slug-deferred.f1aebc34ad.css",
     "blog": "/css/blog-deferred.6370bd1b84.css",

@@ -3202,99 +3202,6 @@ body.theme-dark-obsidian .male-cta {
   margin: 0;
 }
 
-/* ── Testimonials Section ── */
-.testimonials-section {
-  padding: 50px 0 70px;
-}
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 36px;
-}
-
-.testimonial-card {
-  background: rgba(18, 22, 31, 0.8);
-  border: 1px solid rgba(52, 211, 153, 0.2);
-  border-radius: 20px;
-  padding: 28px 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.28s ease;
-  box-sizing: border-box;
-}
-
-.testimonial-card:hover {
-  border-color: rgba(52, 211, 153, 0.55);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(52, 211, 153, 0.16);
-}
-
-.testi-rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 16px;
-}
-
-.star-gold {
-  color: #34d399;
-  filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.5));
-}
-
-.testi-quote {
-  font-size: 0.95rem;
-  color: #cbd5e1;
-  line-height: 1.9;
-  margin: 0 0 20px;
-}
-
-.testi-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 16px;
-}
-
-.author-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--color-trust-chip-bg);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  color: #34d399;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  flex-shrink: 0;
-}
-
-.author-details {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.author-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.author-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.775rem;
-  color: #34d399;
-}
-
 /* ── FAQ Section ── */
 body.theme-dark-obsidian .faq-section {
   padding: 50px 0 70px;
@@ -3510,7 +3417,6 @@ body.theme-dark-obsidian .featured-promo-card,
 body.theme-dark-obsidian .promo-pricing-box,
 body.theme-dark-obsidian .location-card,
 body.theme-dark-obsidian .protocol-step,
-body.theme-dark-obsidian .testimonial-card,
 body.theme-dark-obsidian .candela-feature-card {
   background: var(--color-ink-bg-soft);
 }
@@ -3969,8 +3875,7 @@ body.theme-dark-obsidian .clinic-direct-contact a {
 @media (max-width: 480px) {
   .candela-features-grid,
   .trust-grid,
-  .protocol-grid,
-  .testimonials-grid {
+  .protocol-grid {
     grid-template-columns: 1fr !important;
   }
 }

@@ -484,8 +484,7 @@ body.theme-dark-obsidian .care-card,
 body.theme-dark-obsidian .pricing-tier-card,
 body.theme-dark-obsidian .sessions-card,
 body.theme-dark-obsidian .certifications-card,
-body.theme-dark-obsidian .faq-obsidian-card,
-body.theme-dark-obsidian .testimonial-card {
+body.theme-dark-obsidian .faq-obsidian-card {
   position: relative;
   border-radius: var(--ux-r-card);
   border: 1px solid var(--ux-line);
@@ -509,8 +508,7 @@ body.theme-dark-obsidian .testimonial-card {
   body.theme-dark-obsidian .article-card-3d:hover,
   body.theme-dark-obsidian .service-detail-card:hover,
   body.theme-dark-obsidian .care-card:hover,
-  body.theme-dark-obsidian .pricing-tier-card:hover,
-  body.theme-dark-obsidian .testimonial-card:hover {
+  body.theme-dark-obsidian .pricing-tier-card:hover {
     transform: translateY(-3px);
     border-color: var(--ux-accent-line);
     box-shadow: var(--ux-shadow-2);
@@ -524,8 +522,7 @@ body.theme-dark-obsidian .package-card:focus-within,
 body.theme-dark-obsidian .article-card-3d:focus-within,
 body.theme-dark-obsidian .service-detail-card:focus-within,
 body.theme-dark-obsidian .care-card:focus-within,
-body.theme-dark-obsidian .pricing-tier-card:focus-within,
-body.theme-dark-obsidian .testimonial-card:focus-within {
+body.theme-dark-obsidian .pricing-tier-card:focus-within {
   border-color: var(--ux-accent-line);
   box-shadow: var(--ux-shadow-2);
 }
@@ -1117,7 +1114,6 @@ body.theme-dark-obsidian {
 /* ── 15.2 Cards: warm surfaces, hairline border, no glass ──────────────── */
 body.theme-dark-obsidian .trust-card,
 body.theme-dark-obsidian .candela-feature-card,
-body.theme-dark-obsidian .testimonial-card,
 body.theme-dark-obsidian .protocol-step,
 body.theme-dark-obsidian .faq-card,
 body.theme-dark-obsidian .ig-card,

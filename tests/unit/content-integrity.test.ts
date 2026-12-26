@@ -198,3 +198,30 @@ describe('image delivery: lazy below the fold, intrinsic size everywhere', () =>
     expect(missing).toEqual([]);
   });
 });
+
+describe('no hardcoded testimonials or review schema', () => {
+  it('ships no testimonial component, module or named five-star cards', () => {
+    expect(existsSync(resolve(root, 'src/components/public/TestimonialsSection.astro'))).toBe(
+      false,
+    );
+    expect(FEATURE_MODULES.some((m) => m.key === 'testimonials')).toBe(false);
+    for (const needle of [
+      'testimonial-card',
+      'testimonials-section',
+      'سارا ر.',
+      'نیلوفر م.',
+      'کامران ف.',
+      'رضایت مراجعین محترم',
+      'تجربه مراجعین کلینیک',
+    ]) {
+      expect(publicText, needle).not.toContain(needle);
+    }
+  });
+
+  it('emits no aggregateRating or Review structured data', () => {
+    const schema = read('src/lib/seo/schema.ts');
+    expect(schema).not.toMatch(/aggregateRating\s*:/);
+    expect(schema).not.toMatch(/'@type':\s*(\[)?\s*'Review'/);
+    expect(publicText).not.toMatch(/aggregateRating\s*:/);
+  });
+});

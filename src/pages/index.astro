@@ -3,7 +3,6 @@ import PublicLayout from '../layouts/PublicLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import DeviceShowcase from '../components/public/DeviceShowcase.astro';
 import ProtocolSection from '../components/public/ProtocolSection.astro';
-import TestimonialsSection from '../components/public/TestimonialsSection.astro';
 import ClinicGallery from '../components/public/ClinicGallery.astro';
 import JournalStrip from '../components/public/JournalStrip.astro';
 import { defaultFaqs } from '../data/faqs';
@@ -621,9 +620,6 @@ function faDigits(value: string): string {
 
   <!-- Clinical Protocol & Trust Standards Section -->
   {isOn('protocol') && <ProtocolSection />}
-
-  <!-- Patient Testimonials Section -->
-  {isOn('testimonials') && <TestimonialsSection />}
 
   <!-- Stat band — module `stat-band` (off by default: enable it in /admin/plugins) -->
   {isOn('stat-band') && (
