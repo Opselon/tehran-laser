@@ -12,6 +12,16 @@ import { isModuleOn } from '../domain/features/state';
  */
 const ORIGIN = resolveCanonicalOrigin();
 
+/**
+ * Last editorial review of the service-detail template and the static pages
+ * listed in TEMPLATE_REVIEWED_LOCS (zone content, related links, FAQ, claim
+ * cleanup). Service lastmod is max(DB updated_at, this date) so a template
+ * content change refreshes lastmod even when the DB row did not change.
+ * Bump ONLY when the template/static copy actually changes.
+ */
+const TEMPLATE_CONTENT_REVIEWED = '2026-12-27';
+const TEMPLATE_REVIEWED_LOCS = new Set(['/', '/services', '/clinic', '/faq', '/blog']);
+
 /** Escape XML special characters so DB-sourced slugs/titles can't break the sitemap. */
 /** Slugs are DB-sourced; a malformed row must not emit a broken <loc>. */
 function isValidSlug(value: string): boolean {
@@ -112,7 +122,10 @@ export const GET: APIRoute = async () => {
     loc: `/services/${s.slug}`,
     changefreq: 'weekly',
     priority: '0.8',
-    lastmod: s.updatedAt ? s.updatedAt.slice(0, 10) : undefined,
+    lastmod:
+      s.updatedAt && s.updatedAt.slice(0, 10) > TEMPLATE_CONTENT_REVIEWED
+        ? s.updatedAt.slice(0, 10)
+        : TEMPLATE_CONTENT_REVIEWED,
   }));
 
   const blogUrls: StaticUrl[] = (blogOn ? validBlog : []).map((b): StaticUrl => ({
@@ -133,11 +146,14 @@ export const GET: APIRoute = async () => {
 
   const mergedStatic: StaticUrl[] = staticUrls
     .filter((u) => (u.loc !== '/blog' || blogOn) && (u.loc !== '/booking' || bookingOn))
-    .map((u) =>
-      CONTENT_BACKED_LOCS.has(u.loc) && newestContent && !u.lastmod
-        ? { ...u, lastmod: newestContent.slice(0, 10) }
-        : u,
-    );
+    .map((u) => {
+      if (u.lastmod) return u;
+      const candidates = [
+        CONTENT_BACKED_LOCS.has(u.loc) && newestContent ? newestContent.slice(0, 10) : '',
+        TEMPLATE_REVIEWED_LOCS.has(u.loc) ? TEMPLATE_CONTENT_REVIEWED : '',
+      ].filter(Boolean);
+      return candidates.length ? { ...u, lastmod: candidates.sort().pop() } : u;
+    });
 
   const items = [...mergedStatic, ...serviceUrls, ...blogUrls].map((url) =>
     buildUrlEntry(url as StaticUrl),

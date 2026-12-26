@@ -44,7 +44,7 @@ const defaultServices: ServiceItem[] = [
     categoryName: 'پکیج طلایی',
     shortDescription: 'دست کامل، پا کامل، زیر بغل، بیکینی، خط باسن، شکم و خط ناف',
     description:
-      'کامل‌ترین و محبوب‌ترین پکیج لیزر بانوان با دستگاه لیزر تماسی رادو پلاس با شات نامحدود و سیستم خنک‌کننده TEC Double بدون درد.',
+      'کامل‌ترین و محبوب‌ترین پکیج لیزر بانوان با دستگاه لیزر تماسی رادو پلاس با شات نامحدود و سیستم خنک‌کننده TEC Double با سرمایش پیوسته.',
     durationMinutes: 60,
     femalePrice: 2980,
     femalePromoPrice: 2530,
@@ -88,7 +88,7 @@ const defaultServices: ServiceItem[] = [
     categoryName: 'پایین‌تنه',
     shortDescription: 'ناحیه کامل بیکینی و خط مایو با سری کاملاً استریل',
     description:
-      'لیزر تخصصی ناحیه حساس بیکینی با بالاترین پروتکل‌های بهداشتی، بدون درد با سرمایش پیوسته TEC Double.',
+      'لیزر تخصصی ناحیه حساس بیکینی با بالاترین پروتکل‌های بهداشتی، با سرمایش پیوسته TEC Double.',
     durationMinutes: 25,
     femalePrice: 550,
     femaleDekaPrice: 850,
@@ -286,7 +286,11 @@ const defaultServices: ServiceItem[] = [
     wavelengthLabel: 'دایود ۸۰۸nm',
     recommendedSessions: '۶ تا ۸ جلسه',
     sessionInterval: '۶ تا ۸ هفته',
-    features: ['پوشش یکنواخت و بدون جاافتادگی', 'سرمایش پیوسته TEC Double', 'تخریب قطعی پیاز مو'],
+    features: [
+      'پوشش یکنواخت و بدون جاافتادگی',
+      'سرمایش پیوسته TEC Double',
+      'هدف‌گیری ریشه مو در فاز رشد',
+    ],
   },
   {
     id: 'svc_navel_line',
@@ -380,7 +384,7 @@ const defaultServices: ServiceItem[] = [
     sessionInterval: '۶ تا ۸ هفته',
     features: [
       'اسپات بزرگ و سرعت عمل بالا',
-      'خنک‌کنندگی عالی بدون سوختگی',
+      'سرمایش پیوسته برای احساس کمتر جلسه',
       'پوشش یکدست جلو و پشت ران',
     ],
   },
@@ -408,7 +412,7 @@ const defaultServices: ServiceItem[] = [
     category: 'lower',
     categoryName: 'پایین‌تنه',
     shortDescription: 'هر دو پا از زانو تا مچ پا و روی انگشتان',
-    description: 'لیزر پرطرفدار ساق پا با حذف قطعی موهای ریشه‌دار و رهایی همیشگی از شیو هفتگی.',
+    description: 'لیزر پرطرفدار ساق پا با کاهش طولانی‌مدت موهای ساق پا و نیاز کمتر به شیو.',
     durationMinutes: 30,
     femalePrice: 500,
     femaleDekaPrice: 800,
@@ -419,8 +423,8 @@ const defaultServices: ServiceItem[] = [
     recommendedSessions: '۶ تا ۸ جلسه',
     sessionInterval: '۶ تا ۸ هفته',
     features: [
-      'تخریب قطعی ریشه‌های سیاه و ضخیم',
-      'بدون درد روی استخوان ساق پا',
+      'هدف‌گیری ریشه‌های تیره و ضخیم',
+      'سرمایش پیوسته روی استخوان ساق پا',
       'پوستی شفاف و درخشان',
     ],
   },
@@ -509,13 +513,13 @@ const priceListJsonLd = {
   '@type': ['CollectionPage', 'MedicalWebPage'],
   '@id': `${origin}/services#prices`,
   url: `${origin}/services`,
-  name: 'تعرفه‌های مصوب لیزر موهای زائد با دو دستگاه رادو پلاس و دکا',
+  name: 'تعرفه‌های شفاف کلینیک لیزر موهای زائد با دو دستگاه رادو پلاس و دکا',
   inLanguage: 'fa-IR',
   mainEntity: { '@id': `${origin}/#clinic` },
   isPartOf: { '@id': `${origin}/#website` },
   about: {
     '@type': 'OfferCatalog',
-    name: 'تعرفه‌های مصوب لیزر موهای زائد با دو دستگاه رادو پلاس و دکا',
+    name: 'تعرفه‌های شفاف کلینیک لیزر موهای زائد با دو دستگاه رادو پلاس و دکا',
     itemListElement: services.map((s, idx) => ({
       '@type': 'Offer',
       position: idx + 1,
@@ -556,14 +560,13 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
     <div class="container hero-container">
       <div class="hero-badge">
         <Icon name="sparkles" size={15} />
-        <span>تضمین تعرفه مصوب کلینیکال و شفافیت صددرصدی</span>
+        <span>تعرفه شفاف کلینیک برای هر ناحیه و دستگاه</span>
       </div>
       <h1 class="hero-title">
-        تعرفه‌های مصوب خدمات تخصصی <span class="gold-gradient">تهران لیزر</span>
+        تعرفه خدمات لیزر موهای زائد در قیطریه — <span class="gold-gradient">تهران لیزر</span>
       </h1>
       <p class="hero-subtitle">
-        تمامی تعرفه‌ها بر اساس مصوبه رسمی کلینیک تهران لیزر (قیطریه) و با بهره‌گیری از دو دستگاه
-        لیزر
+        تمامی تعرفه‌ها، تعرفه شفاف کلینیک تهران لیزر در قیطریه است و با دو دستگاه لیزر
         <strong>رادو پلاس (تماسی)</strong> و <strong>دکا (شاتی)</strong> ارائه می‌گردد.
       </p>
 
@@ -579,7 +582,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
         </div>
         <div class="tech-badge">
           <Icon name="snowflake" size={16} />
-          <span>سرمایش پیوسته TEC Double بدون درد</span>
+          <span>سرمایش پیوسته TEC Double</span>
         </div>
         <div class="tech-badge">
           <Icon name="award" size={16} />
@@ -693,7 +696,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               <div class="spec-item">
                 <Icon name="snowflake" size={16} />
                 <span>
-                  سرمایش: <strong>TEC Double بدون درد</strong>
+                  سرمایش: <strong>TEC Double با سرمایش پیوسته</strong>
                 </span>
               </div>
               <div class="spec-item">
@@ -712,7 +715,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
 
             <div class="package-pricing-box">
               <div class="price-row-old">
-                <span class="label">تعرفه مصوب:</span>
+                <span class="label">تعرفه کلینیک:</span>
                 <span
                   class="old-amount strikethrough"
                   data-price-rado="۲/۹۸۰/۰۰۰ تومان"
@@ -756,7 +759,8 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               <span class="package-badge-tag">پکیج اقتصادی و پرکاربرد</span>
               <h3 class="package-title">پکیج کاربردی (Essential Body)</h3>
               <p class="package-subtitle">
-                شامل: پشت لب، زیر بغل، بیکینی، ساق دست و ساق پا — انتخابی سریع و بدون درد
+                شامل: پشت لب، زیر بغل، بیکینی، ساق دست و ساق پا — انتخابی سریع برای چند ناحیه
+                پرکاربرد
               </p>
             </div>
 
@@ -991,7 +995,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                 </div>
 
                 <div class="service-card-pricing">
-                  <span class="price-title">تعرفه مصوب جلسه:</span>
+                  <span class="price-title">تعرفه کلینیک جلسه:</span>
                   <div class="price-value-box">
                     {isFullBody && (
                       <span
@@ -1167,8 +1171,8 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
             <div>
               <h3 class="guidance-title">راهنمای بالینی و توصیه‌های متخصصین تهران لیزر</h3>
               <p class="guidance-subtitle">
-                پروتکل‌های درمانی استاندارد برای دستیابی به حداکثر بازدهی (کاهش دائمی ۸۵٪ الی ۹۵٪
-                موهای زائد)
+                تعداد جلسه و فاصله‌ها بر اساس ناحیه و پاسخ فردی تنظیم می‌شود؛ نتیجه کاهش طولانی‌مدت
+                موست، نه حذف قطعی برای همه
               </p>
             </div>
           </div>
@@ -1197,8 +1201,8 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                 </div>
                 <p>
                   دستگاه Rado Plus با سرمایش پیوسته TEC Double، چند میلی‌ثانیه قبل از هر شات لیزر
-                  پوست را کاملاً بی‌حس و خنک می‌کند. نیازی به استفاده از ژل‌های چسبناک سنتی نبوده و
-                  درد و ریسک سوختگی به صفر می‌رسد.
+                  پوست را خنک می‌کند تا احساس جلسه کمتر شود. میزان درد به ناحیه و آستانه تحمل فرد
+                  بستگی دارد و ریسک سوختگی با تنظیم درست و اعلام برنزه کمتر می‌شود، اما صفر نیست.
                 </p>
               </div>
             </div>
@@ -1268,8 +1272,8 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               >
                 دستگاه لیزر تماسی دایود رادو پلاس
               </span>
-              عمیق‌ترین فولیکول‌ها را بدون سوختگی پوست درمان می‌کند. کلیه خدمات در فضایی کاملاً
-              خصوصی انجام می‌پذیرد.
+              فولیکول‌های ضخیم را هدف می‌گیرد و سرمایش پیوسته احساس جلسه را کمتر می‌کند. کلیه خدمات
+              در فضایی کاملاً خصوصی انجام می‌پذیرد.
             </p>
 
             <div class="mens-features-row">
@@ -1292,7 +1296,7 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
               </div>
               <div class="m-feat">
                 <Icon name="checkCircle" size={16} />
-                <span>سرمایش پیوسته بدون درد همراه با ژل خنک‌کننده</span>
+                <span>سرمایش پیوسته همراه با ژل خنک‌کننده</span>
               </div>
             </div>
           </div>
@@ -1589,8 +1593,9 @@ const breadcrumbJsonLd = createBreadcrumbSchema([
                 </div>
                 <p>
                   طول موج دایود ۸۰۸ نانومتر عمق نفوذ بالایی دارد و انرژی را مستقیماً به پاپیلا و
-                  فولیکول‌های ضخیم ریش، سینه و کمر می‌رساند؛ برای پوست‌های گندمی و سبزه آقایان ایمن
-                  است و با سرمایش پیوسته TEC Double بدون درد و سوختگی انجام می‌شود.
+                  فولیکول‌های ضخیم ریش، سینه و کمر می‌رساند؛ برای بسیاری از پوست‌های گندمی و سبزه
+                  آقایان با تنظیم محافظه‌کارانه به کار می‌رود و سرمایش پیوسته TEC Double احساس جلسه
+                  را کمتر می‌کند؛ درد به ناحیه و فرد بستگی دارد.
                 </p>
               </div>
             </div>

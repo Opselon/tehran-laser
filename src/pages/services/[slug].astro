@@ -1,10 +1,20 @@
 ---
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import { env } from 'cloudflare:workers';
-import { findPublicServiceBySlug } from '../../server/repositories';
+import { findPublicServiceBySlug, listPublicServices } from '../../server/repositories';
 import { toPersianDigits } from '../../lib/datetime/jalali';
 import Icon from '../../components/ui/Icon.astro';
-import { createMedicalProcedureSchema, createBreadcrumbSchema } from '../../lib/seo';
+import {
+  createMedicalProcedureSchema,
+  createBreadcrumbSchema,
+  createFAQPageSchema,
+} from '../../lib/seo';
+import {
+  SERVICE_AREA_CONTENT,
+  SERVICE_GROUP_LABELS,
+  SERVICE_GUIDE_LINKS,
+  buildServiceFaqs,
+} from '../../lib/content/service-areas';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/services');
@@ -32,107 +42,99 @@ function formatToman(amountInThousands: number): string {
   return (amountInThousands * 1000).toLocaleString('fa-IR');
 }
 
-// Clinical metadata per treatment area (Deka wavelength, sessions, comfort,
-// results). The wavelength here is DEKA's shot-based wavelength for the zone
-// (Alexandrite 755nm, or both wavelengths for full-body); Rado Plus is a
-// diode 808nm laser for every zone, so it needs no per-zone entry. Falls back
-// to the Alexandrite 755nm default so every detail page renders full clinical
-// context even for slugs added later.
-interface AreaMeta {
-  wavelength: string;
-  wavelengthShort: string;
-  sessions: string;
-  interval: string;
-  painLevel: string;
-  results: string;
-}
-
-const areaMeta: Record<string, AreaMeta> = {
-  'full-body': {
-    wavelength: 'الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm',
-    wavelengthShort: 'دو طول موج (Dual)',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۶ الی ۸ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-  },
-  face: {
-    wavelength: 'الکساندرایت ۷۵۵nm',
-    wavelengthShort: '۷۵۵nm',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۴ الی ۵ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-  },
-  underarm: {
-    wavelength: 'الکساندرایت ۷۵۵nm',
-    wavelengthShort: '۷۵۵nm',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۵ الی ۶ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'رفع تیرگی ناشی از شیو',
-  },
-  bikini: {
-    wavelength: 'الکساندرایت ۷۵۵nm',
-    wavelengthShort: '۷۵۵nm',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۶ الی ۸ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-  },
-  'full-legs': {
-    wavelength: 'الکساندرایت ۷۵۵nm',
-    wavelengthShort: '۷۵۵nm',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۶ الی ۸ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-  },
-  'full-arms': {
-    wavelength: 'الکساندرایت ۷۵۵nm',
-    wavelengthShort: '۷۵۵nm',
-    sessions: '۶ الی ۸ جلسه',
-    interval: '۵ الی ۷ هفته',
-    painLevel: 'بدون درد (سرمایش TEC Double)',
-    results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-  },
-};
-
-const meta: AreaMeta = areaMeta[service.slug] ?? {
-  wavelength: 'الکساندرایت ۷۵۵nm',
-  wavelengthShort: '۷۵۵nm',
-  sessions: '۶ الی ۸ جلسه',
-  interval: '۵ الی ۸ هفته',
-  painLevel: 'بدون درد (سرمایش TEC Double)',
-  results: 'کاهش دائمی ۸۵٪ الی ۹۵٪',
-};
+// Session guidance is deliberately cautious: count and spacing depend on the
+// zone, hormones and individual response. No fixed-session or permanent-
+// removal promise is made anywhere on this page.
+const areaContent = SERVICE_AREA_CONTENT[service.slug];
+const sessionsText = 'معمولاً چند جلسه';
+const intervalText = 'چند هفته، بسته به ناحیه';
+const comfortText = 'وابسته به فرد و ناحیه؛ سرمایش پیوسته احساس جلسه را کمتر می‌کند';
+const resultsText = 'کاهش طولانی‌مدت مو؛ بدون تضمین حذف کامل';
 
 const promoFinalPrice = 2530; // thousands — matches the /services catalogue offer (2980 − 15%)
 const promoOriginalPrice = 2980;
 // Deka promo for the same package: 4980 − 15% = 4233, rounded to the 10s like 2530.
 const promoDekaFinalPrice = 4230;
 const promoDekaOriginalPrice = 4980;
-const isDualWavelength =
-  meta.wavelengthShort.includes('دو طول موج') || meta.wavelengthShort.includes('Dual');
+const isDualWavelength = service.slug === 'full-body';
 
-// Schema.org MedicalProcedure JSON-LD for Rado Plus contact-laser treatments (§31, §135)
-// Price must be full tomans: catalogue amounts are stored in thousands.
+// Offers for every real gender x device combination in the DB. Full-body
+// uses the final online-booking price shown on this page (promo). Amounts in
+// the catalogue are thousands of Tomans; schema prices are full Tomans.
+const offerInputs = [
+  femalePrice && {
+    name: `لیزر ${service.name} بانوان با رادو پلاس`,
+    price: (isPromo ? promoFinalPrice : femalePrice.amount) * 1000,
+  },
+  femaleDekaPrice && {
+    name: `لیزر ${service.name} بانوان با دکا`,
+    price: (isPromo ? promoDekaFinalPrice : femaleDekaPrice.amount) * 1000,
+  },
+  malePrice && {
+    name: `لیزر ${service.name} آقایان با رادو پلاس`,
+    price: malePrice.amount * 1000,
+  },
+  maleDekaPrice && {
+    name: `لیزر ${service.name} آقایان با دکا`,
+    price: maleDekaPrice.amount * 1000,
+  },
+].filter((o): o is { name: string; price: number } => Boolean(o));
+
+const startingPrice = offerInputs.length ? Math.min(...offerInputs.map((o) => o.price / 1000)) : 0;
+
 const serviceJsonLd = createMedicalProcedureSchema({
   name: service.name,
   slug: service.slug,
   description: service.description,
   durationMinutes: service.durationMinutes,
-  price: (isPromo ? promoFinalPrice : basePrice) * 1000 || undefined,
+  offers: offerInputs,
 });
 
-// BreadcrumbList schema for nested service pages (§31, §135)
 const breadcrumbJsonLd = createBreadcrumbSchema([
   { name: 'صفحه اصلی', url: '/' },
   { name: 'خدمات و تعرفه‌ها', url: '/services' },
   { name: service.name, url: `/services/${service.slug}` },
 ]);
 
-const serviceJsonLdArray = [serviceJsonLd, breadcrumbJsonLd];
+// Related services resolved against the live active catalogue only, so a
+// deactivated slug can never be linked. Men's zones are cross-linked from
+// the face/neck pages so they no longer rely on /services alone.
+const allServices = await listPublicServices(env.DB).catch(() => []);
+const bySlug = new Map(allServices.map((s) => [s.slug, s]));
+const relatedServices = (areaContent?.related ?? [])
+  .flatMap((s) => {
+    const rel = bySlug.get(s);
+    return rel && rel.slug !== service.slug ? [rel] : [];
+  })
+  .slice(0, 6);
+
+const priceAnswerParts: string[] = [];
+if (femalePrice)
+  priceAnswerParts.push(
+    `بانوان با رادو پلاس ${formatToman(isPromo ? promoFinalPrice : femalePrice.amount)} تومان${isPromo ? ' با تخفیف رزرو آنلاین' : ''}`,
+  );
+if (femaleDekaPrice)
+  priceAnswerParts.push(
+    `بانوان با دکا ${formatToman(isPromo ? promoDekaFinalPrice : femaleDekaPrice.amount)} تومان${isPromo ? ' با تخفیف رزرو آنلاین' : ''}`,
+  );
+if (malePrice) priceAnswerParts.push(`آقایان با رادو پلاس ${formatToman(malePrice.amount)} تومان`);
+if (maleDekaPrice)
+  priceAnswerParts.push(`آقایان با دکا ${formatToman(maleDekaPrice.amount)} تومان`);
+const priceAnswer = priceAnswerParts.length
+  ? `تعرفه هر جلسه لیزر ${service.name} در کلینیک تهران لیزر قیطریه: ${priceAnswerParts.join('؛ ')}. تعرفه روز و جزئیات هر دستگاه در همین صفحه و صفحه خدمات قابل مشاهده است.`
+  : `تعرفه لیزر ${service.name} به تراکم و وسعت ناحیه بستگی دارد و پیش از رزرو با استعلام قیمت از کلینیک مشخص می‌شود؛ عددی بدون بررسی اعلام نمی‌شود.`;
+
+const serviceFaqs = buildServiceFaqs({
+  name: service.name,
+  priceAnswer,
+  care: areaContent?.care ?? 'شیو ۲۴ ساعت قبل با ژیلت و پوست تمیز بدون کرم در روز جلسه.',
+});
+
+const serviceJsonLdArray = [serviceJsonLd, breadcrumbJsonLd, createFAQPageSchema(serviceFaqs)];
+
+const metaDescription = startingPrice
+  ? `لیزر ${service.name} در قیطریه تهران از ${formatToman(startingPrice)} تومان هر جلسه با رادو پلاس و دکا؛ تعرفه بانوان و آقایان، مراقبت ناحیه و رزرو آنلاین.`
+  : `لیزر ${service.name} در قیطریه تهران با رادو پلاس و دکا؛ استعلام قیمت بر اساس تراکم ناحیه، مراقبت‌های اختصاصی و رزرو آنلاین در تهران لیزر.`;
 
 const careSteps = [
   'ناحیه مورد نظر را ۲۴ ساعت قبل از مراجعه صرفاً با ژیلت شیو فرمایید.',
@@ -151,7 +153,7 @@ const afterCareSteps = [
 
 <PublicLayout
   title={`لیزر ${service.name} در قیطریه — تعرفه و رزرو | کلینیک تهران لیزر`}
-  description={`خدمات تخصصی لیزر ${service.name} در کلینیک تهران لیزر قیطریه. مدت زمان ${toPersianDigits(service.durationMinutes)} دقیقه، اپراتور مجرب، دستگاه خنک‌کننده بدون درد و تعرفه مصوب.`}
+  description={metaDescription}
   canonicalUrl={`/services/${service.slug}`}
   jsonLd={serviceJsonLdArray}
 >
@@ -171,7 +173,7 @@ const afterCareSteps = [
 
       <div class="hero-badge">
         <Icon name="sparkles" size={15} />
-        <span>تعرفه مصوب و شفاف — کلینیک تهران لیزر قیطریه</span>
+        <span>تعرفه شفاف کلینیک تهران لیزر قیطریه</span>
       </div>
 
       <h1 class="hero-title">
@@ -193,7 +195,7 @@ const afterCareSteps = [
         </div>
         <div class="tech-badge">
           <Icon name="snowflake" size={15} />
-          <span>سرمایش پیوسته TEC Double بدون درد</span>
+          <span>سرمایش پیوسته TEC Double حین جلسه</span>
         </div>
       </div>
     </div>
@@ -224,7 +226,7 @@ const afterCareSteps = [
         <div class="pricing-tier-card">
           <div class="tier-card-title">
             <Icon name="wallet" size={17} />
-            <span>تعرفه‌های مصوب رزرو آنلاین</span>
+            <span>تعرفه شفاف رزرو آنلاین</span>
           </div>
 
           <!-- Women's tier -->
@@ -292,7 +294,7 @@ const afterCareSteps = [
             <div class="session-cost-note">
               <Icon name="info" size={13} />
               <span>
-                هزینه تقریبی دوره کامل (۶ تا ۸ جلسه):{' '}
+                برآورد هزینه چند جلسه با تعرفه فعلی (مثلاً ۶ تا ۸ جلسه):{' '}
                 <strong>
                   {formatToman((isPromo ? promoFinalPrice : basePrice) * 6)} تا{' '}
                   {formatToman((isPromo ? promoFinalPrice : basePrice) * 8)} تومان
@@ -373,19 +375,21 @@ const afterCareSteps = [
             ) : (
               <span class="wave-badge">
                 <Icon name="shield" size={13} />
-                <span>دکا: {meta.wavelength}</span>
+                <span>دکا: الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm</span>
               </span>
             )}
           </div>
           <p class="wavelength-desc">
             <strong>رادو پلاس — دایود ۸۰۸nm:</strong> طول موج دایود با عمق نفوذ بالا، ریشه‌های
-            متراکم و ضخیم را هدف قرار می‌دهد و برای همه تیپ‌های پوستی مناسب است؛ سیستم سرمایش پیوسته
-            TEC Double، پوست را بی‌حس کرده و درد و ریسک سوختگی را به صفر می‌رساند.
+            متراکم و ضخیم را هدف قرار می‌دهد و برای طیف وسیعی از تیپ‌های پوستی با تنظیم مناسب به کار
+            می‌رود؛ سرمایش پیوسته TEC Double احساس جلسه را کمتر می‌کند، اما میزان درد به فرد و ناحیه
+            بستگی دارد و ریسک سوختگی صفر نیست.
           </p>
           <p class="wavelength-desc">
-            <strong>دکا — الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm:</strong> طول موج الکساندرایت ۷۵۵
-            نانومتر با بیشترین میزان جذب ملانین، ریشه‌های موی نازک و روشن را هدف قرار می‌دهد و
-            ان‌دی‌یاگ ۱۰۶۴ نانومتر با نفوذ عمیق، برای پوست‌های گندمی و تیره ایمن است.
+            <strong>دکا — الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm:</strong> الکساندرایت ۷۵۵ نانومتر جذب
+            ملانین بالایی دارد و معمولاً برای موی تیره روی پوست روشن مطرح است؛ ان‌دی‌یاگ ۱۰۶۴
+            نانومتر جذب ملانین پوستی کمتری دارد و در پوست‌های تیره‌تر با تنظیم محافظه‌کارانه مطرح
+            می‌شود. انتخاب دستگاه پس از بررسی پوست و مو انجام می‌گردد.
           </p>
         </div>
 
@@ -399,22 +403,22 @@ const afterCareSteps = [
             <div class="session-cell">
               <Icon name="calendar" size={16} />
               <span class="cell-label">تعداد جلسات:</span>
-              <strong>{meta.sessions}</strong>
+              <strong>{sessionsText}</strong>
             </div>
             <div class="session-cell">
               <Icon name="clock" size={16} />
               <span class="cell-label">فاصله جلسات:</span>
-              <strong>{meta.interval}</strong>
+              <strong>{intervalText}</strong>
             </div>
             <div class="session-cell">
               <Icon name="snowflake" size={16} />
               <span class="cell-label">میزان درد:</span>
-              <strong>{meta.painLevel}</strong>
+              <strong>{comfortText}</strong>
             </div>
             <div class="session-cell">
               <Icon name="award" size={16} />
               <span class="cell-label">نتیجه مورد انتظار:</span>
-              <strong>{meta.results}</strong>
+              <strong>{resultsText}</strong>
             </div>
           </div>
         </div>
@@ -465,6 +469,104 @@ const afterCareSteps = [
           </ul>
         </div>
 
+        <!-- ════ Zone-specific editorial content ════ -->
+        {areaContent && (
+          <div class="care-card">
+            <div class="care-card-head">
+              <div class="icon-circle-gold">
+                <Icon name="info" size={20} />
+              </div>
+              <div>
+                <h3 class="care-title">لیزر {service.name} دقیقاً چه ناحیه‌ای را پوشش می‌دهد؟</h3>
+                <p class="care-subtitle">
+                  گروه {SERVICE_GROUP_LABELS[areaContent.group]} — نکته‌های اختصاصی همین ناحیه
+                </p>
+              </div>
+            </div>
+            <p class="service-long-description">{areaContent.scope}</p>
+            <p class="service-long-description">{areaContent.sensitivity}</p>
+            <p class="service-long-description">
+              <strong>آمادگی و مراقبت اختصاصی این ناحیه:</strong> {areaContent.care}
+            </p>
+            <p class="service-long-description">
+              <strong>چه کسی باید اول مشاوره بگیرد یا جلسه را عقب بیندازد؟</strong>{' '}
+              {areaContent.defer}
+            </p>
+            <p class="service-long-description">
+              تعداد جلسه معمولاً چند جلسه با فاصله چند هفته‌ای است و تعداد دقیق به پاسخ فردی،
+              هورمون‌ها و رنگ و ضخامت مو بستگی دارد؛ نتیجه مورد انتظار کاهش طولانی‌مدت موست و حذف
+              کامل و قطعی برای همه تضمین نمی‌شود.
+            </p>
+          </div>
+        )}
+
+        <!-- ════ Related services (internal linking) ════ -->
+        {relatedServices.length > 0 && (
+          <div class="care-card">
+            <div class="care-card-head">
+              <div class="icon-circle-gold">
+                <Icon name="services" size={20} />
+              </div>
+              <div>
+                <h3 class="care-title">خدمات مرتبط با لیزر {service.name}</h3>
+                <p class="care-subtitle">نواحی هم‌گروه و پرکاربرد کنار این خدمت</p>
+              </div>
+            </div>
+            <ul class="care-list">
+              {relatedServices.map((rel) => (
+                <li>
+                  <span class="care-check">
+                    <Icon name="check" size={12} />
+                  </span>
+                  <a href={`/services/${rel.slug}`}>لیزر {rel.name} در قیطریه — تعرفه و رزرو</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- ════ Related guides ════ -->
+        <div class="care-card">
+          <div class="care-card-head">
+            <div class="icon-circle-gold">
+              <Icon name="info" size={20} />
+            </div>
+            <div>
+              <h3 class="care-title">راهنمای مرتبط پیش از رزرو</h3>
+              <p class="care-subtitle">قیمت، انتخاب دستگاه و آمادگی پوست</p>
+            </div>
+          </div>
+          <ul class="care-list">
+            {SERVICE_GUIDE_LINKS.map((guide) => (
+              <li>
+                <span class="care-check">
+                  <Icon name="check" size={12} />
+                </span>
+                <a href={guide.href}>{guide.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- ════ Visible FAQ (same text as FAQPage schema) ════ -->
+        <div class="care-card">
+          <div class="care-card-head">
+            <div class="icon-circle-gold">
+              <Icon name="checkCircle" size={20} />
+            </div>
+            <div>
+              <h3 class="care-title">پرسش‌های پرتکرار لیزر {service.name}</h3>
+              <p class="care-subtitle">قیمت، دستگاه، تعداد جلسه و مراقبت همین ناحیه</p>
+            </div>
+          </div>
+          {serviceFaqs.map((faq) => (
+            <div>
+              <h4 class="care-title">{faq.question}</h4>
+              <p class="service-long-description">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+
         <!-- ════ Booking Actions ════ -->
         <div class="detail-actions">
           <a href={`/booking?service=${service.slug}`} class="btn-3d-gold btn-block">
@@ -502,7 +604,7 @@ const afterCareSteps = [
               <span class="sb-label">
                 <Icon name="calendar" size={14} /> تعداد جلسات
               </span>
-              <strong>{meta.sessions}</strong>
+              <strong>{sessionsText}</strong>
             </li>
             <li>
               <span class="sb-label">
@@ -525,7 +627,7 @@ const afterCareSteps = [
           </ul>
 
           <div class="sidebar-price-box">
-            <span class="sb-price-label">تعرفه مصوب بانوان (رادو پلاس):</span>
+            <span class="sb-price-label">تعرفه بانوان (رادو پلاس):</span>
             {femalePrice ? (
               isPromo ? (
                 <div class="sb-promo">
@@ -568,11 +670,11 @@ const afterCareSteps = [
             </div>
             <div class="trust-item">
               <Icon name="checkCircle" size={14} />
-              <span>ضمانت کیفیت کلینیکال</span>
+              <span>پروتکل بهداشتی ثبت‌شده هر جلسه</span>
             </div>
             <div class="trust-item">
               <Icon name="checkCircle" size={14} />
-              <span>اپراتور دارای مدرک بین‌المللی</span>
+              <span>اپراتورهای آموزش‌دیده کلینیک</span>
             </div>
           </div>
         </div>

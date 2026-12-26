@@ -34,6 +34,8 @@ export interface ServiceSchemaInput {
   durationMinutes?: number | undefined;
   price?: number | undefined; // In Tomans (IRT)
   currency?: string | undefined;
+  /** Every real gender x device combination; price in full Tomans. */
+  offers?: Array<{ name: string; price: number }> | undefined;
 }
 
 export interface ArticleSchemaInput {
@@ -152,7 +154,7 @@ export function createMedicalClinicSchema(origin = DEFAULT_CANONICAL_ORIGIN) {
               itemOffered: {
                 '@type': 'MedicalProcedure',
                 name: 'لیزر موهای زائد کاربردی (بیکینی و زیر بغل)',
-                description: 'لیزر نواحی حساس با سرمایش پیوسته بدون درد و کاور یکبار مصرف استریل',
+                description: 'لیزر نواحی حساس با سرمایش پیوسته و کاور یکبار مصرف اختصاصی',
               },
             },
           ],
@@ -266,7 +268,7 @@ export function createMedicalProcedureSchema(
     followup:
       'استفاده از کرم زینک اکساید و ژل آلوئه‌ورا، پرهیز از دوش آب داغ، سونا و ورزش سنگین تا ۲۴ ساعت پس از جلسه.',
     howPerformed:
-      'تابش پالس‌های متمرکز لیزر تماسی رادو پلاس (دایود ۸۰۸nm) یا لیزر شاتی دکا (الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm) همزمان با سرمایش پیوسته TEC Double و ژل خنک‌کننده جهت مهار قطعی فولیکول مو بدون کوچک‌ترین درد و سوختگی.',
+      'تابش پالس‌های متمرکز لیزر تماسی رادو پلاس (دایود ۸۰۸nm) یا لیزر شاتی دکا (الکساندرایت ۷۵۵nm + ان‌دی‌یاگ ۱۰۶۴nm) همزمان با سرمایش پیوسته TEC Double و ژل خنک‌کننده برای هدف‌گیری فولیکول مو همراه با سرمایش پیوسته؛ احساس جلسه به ناحیه و فرد بستگی دارد.',
     provider: {
       '@type': 'MedicalClinic',
       '@id': `${origin}/#clinic`,
@@ -280,24 +282,33 @@ export function createMedicalProcedureSchema(
         addressCountry: CLINIC_CONTACT.addressCountry,
       },
     },
-    offers: service.price
-      ? {
+    // Prices are Toman; schema.org expects ISO 4217, so emit IRR
+    // (Rial = Toman x 10). 'IRT' is not a currency code.
+    offers: (() => {
+      const list =
+        service.offers && service.offers.length > 0
+          ? service.offers
+          : service.price
+            ? [{ name: service.name, price: service.price }]
+            : [];
+      const mapped = list
+        .filter((o) => o.price > 0)
+        .map((o) => ({
           '@type': 'Offer',
+          name: o.name,
           url: serviceUrl,
-          // service.price is Toman; schema.org expects ISO 4217, so emit
-          // IRR (Rial = Toman x 10). 'IRT' is not a currency code.
-          price: service.price * 10,
+          price: o.price * 10,
           priceCurrency: 'IRR',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: service.price * 10,
+            price: o.price * 10,
             priceCurrency: 'IRR',
             valueAddedTaxIncluded: true,
           },
           availability: 'https://schema.org/InStock',
-          validFrom: '2026-01-01',
-        }
-      : undefined,
+        }));
+      return mapped.length > 0 ? mapped : undefined;
+    })(),
   };
 }
 

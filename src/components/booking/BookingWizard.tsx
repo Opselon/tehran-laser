@@ -1048,7 +1048,7 @@ export function BookingWizard({
               <hr className="summary-divider" />
 
               <div className="summary-row">
-                <span className="label">مجموع تعرفه مصوب</span>
+                <span className="label">مجموع تعرفه کلینیک</span>
                 <span className="value">
                   {pricingCategory === 'female' ? moneyFa(quote.base) : 'استعلام حضوری / تلفنی'}
                 </span>
