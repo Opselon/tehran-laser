@@ -122,6 +122,16 @@ describe('no absolute medical claims in public copy', () => {
     expect(mig).toContain('۵٬۹۸۰٬۰۰۰');
     expect(mig).toContain('احساس جلسه را کمتر می‌کند');
   });
+
+  it('migration 0021 adds the mens laser guide with owner tariffs only', () => {
+    const mig = read('migrations/0021_blog_mens_laser_guide.sql');
+    expect(mig).toContain('mens-laser-hair-removal-qeytarieh-guide');
+    expect(mig).toContain('۳٬۴۹۰٬۰۰۰');
+    expect(mig).toContain('۵٬۹۸۰٬۰۰۰');
+    expect(mig).toContain('استعلام قیمت');
+    expect(mig).not.toContain('بدون درد');
+    expect(mig).not.toContain('حذف کامل و قطعی برای همه تضمین');
+  });
 });
 
 describe('zone-specific service content and internal linking', () => {
@@ -158,12 +168,13 @@ describe('zone-specific service content and internal linking', () => {
     }
   });
 
-  it('guide links point at the four real articles with descriptive anchors', () => {
+  it('guide links point at the five real articles with descriptive anchors', () => {
     expect(SERVICE_GUIDE_LINKS.map((g) => g.href)).toEqual([
       '/blog/laser-hair-removal-price-guide-tehran',
       '/blog/rado-plus-vs-deka-laser-comparison',
       '/blog/skin-preparation-and-laser-safety',
       '/blog/laser-hair-removal-complete-guide',
+      '/blog/mens-laser-hair-removal-qeytarieh-guide',
     ]);
     for (const g of SERVICE_GUIDE_LINKS) expect(g.label.length).toBeGreaterThan(20);
   });

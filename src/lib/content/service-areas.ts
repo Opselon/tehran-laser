@@ -338,6 +338,10 @@ export const SERVICE_GUIDE_LINKS = [
     href: '/blog/laser-hair-removal-complete-guide',
     label: 'راهنمای جامع لیزر موهای زائد؛ مکانیسم اثر و مراقبت‌ها',
   },
+  {
+    href: '/blog/mens-laser-hair-removal-qeytarieh-guide',
+    label: 'لیزر موهای زائد آقایان؛ نواحی اختصاصی و تعرفه قیطریه',
+  },
 ] as const;
 
 export interface ServiceFaq {
