@@ -132,6 +132,15 @@ describe('no absolute medical claims in public copy', () => {
     expect(mig).not.toContain('بدون درد');
     expect(mig).not.toContain('حذف کامل و قطعی برای همه تضمین');
   });
+
+  it('migration 0022 adds womens full-body Tehran guide with city keyword', () => {
+    const mig = read('migrations/0022_blog_full_body_women_tehran.sql');
+    expect(mig).toContain('full-body-laser-hair-removal-women-tehran');
+    expect(mig).toContain('لیزر موهای زائد فول‌بادی بانوان در تهران');
+    expect(mig).toContain('۲٬۹۸۰٬۰۰۰');
+    expect(mig).toContain('۴٬۹۸۰٬۰۰۰');
+    expect(mig).not.toContain('بدون درد');
+  });
 });
 
 describe('zone-specific service content and internal linking', () => {
@@ -168,13 +177,14 @@ describe('zone-specific service content and internal linking', () => {
     }
   });
 
-  it('guide links point at the five real articles with descriptive anchors', () => {
+  it('guide links point at the six real articles with descriptive anchors', () => {
     expect(SERVICE_GUIDE_LINKS.map((g) => g.href)).toEqual([
       '/blog/laser-hair-removal-price-guide-tehran',
       '/blog/rado-plus-vs-deka-laser-comparison',
       '/blog/skin-preparation-and-laser-safety',
       '/blog/laser-hair-removal-complete-guide',
       '/blog/mens-laser-hair-removal-qeytarieh-guide',
+      '/blog/full-body-laser-hair-removal-women-tehran',
     ]);
     for (const g of SERVICE_GUIDE_LINKS) expect(g.label.length).toBeGreaterThan(20);
   });

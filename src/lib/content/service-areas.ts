@@ -342,6 +342,10 @@ export const SERVICE_GUIDE_LINKS = [
     href: '/blog/mens-laser-hair-removal-qeytarieh-guide',
     label: 'لیزر موهای زائد آقایان؛ نواحی اختصاصی و تعرفه قیطریه',
   },
+  {
+    href: '/blog/full-body-laser-hair-removal-women-tehran',
+    label: 'لیزر فول‌بادی بانوان در تهران؛ نواحی و تعرفه قیطریه',
+  },
 ] as const;
 
 export interface ServiceFaq {
