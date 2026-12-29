@@ -346,6 +346,10 @@ export const SERVICE_GUIDE_LINKS = [
     href: '/blog/full-body-laser-hair-removal-women-tehran',
     label: 'لیزر فول‌بادی بانوان در تهران؛ نواحی و تعرفه قیطریه',
   },
+  {
+    href: '/blog/bikini-laser-hair-removal-tehran-guide',
+    label: 'لیزر بیکینی در تهران؛ تعرفه و نکات ناحیه حساس قیطریه',
+  },
 ] as const;
 
 export interface ServiceFaq {

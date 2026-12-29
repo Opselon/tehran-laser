@@ -141,6 +141,15 @@ describe('no absolute medical claims in public copy', () => {
     expect(mig).toContain('۴٬۹۸۰٬۰۰۰');
     expect(mig).not.toContain('بدون درد');
   });
+
+  it('migration 0023 adds bikini Tehran guide with city keyword', () => {
+    const mig = read('migrations/0023_blog_bikini_tehran.sql');
+    expect(mig).toContain('bikini-laser-hair-removal-tehran-guide');
+    expect(mig).toContain('لیزر بیکینی در تهران');
+    expect(mig).toContain('۵۵۰٬۰۰۰');
+    expect(mig).toContain('۸۵۰٬۰۰۰');
+    expect(mig).not.toContain('بدون درد');
+  });
 });
 
 describe('zone-specific service content and internal linking', () => {
@@ -177,7 +186,7 @@ describe('zone-specific service content and internal linking', () => {
     }
   });
 
-  it('guide links point at the six real articles with descriptive anchors', () => {
+  it('guide links point at the seven real articles with descriptive anchors', () => {
     expect(SERVICE_GUIDE_LINKS.map((g) => g.href)).toEqual([
       '/blog/laser-hair-removal-price-guide-tehran',
       '/blog/rado-plus-vs-deka-laser-comparison',
@@ -185,6 +194,7 @@ describe('zone-specific service content and internal linking', () => {
       '/blog/laser-hair-removal-complete-guide',
       '/blog/mens-laser-hair-removal-qeytarieh-guide',
       '/blog/full-body-laser-hair-removal-women-tehran',
+      '/blog/bikini-laser-hair-removal-tehran-guide',
     ]);
     for (const g of SERVICE_GUIDE_LINKS) expect(g.label.length).toBeGreaterThan(20);
   });
