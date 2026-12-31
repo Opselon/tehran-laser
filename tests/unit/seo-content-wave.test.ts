@@ -281,3 +281,15 @@ describe('sitemap template-review lastmod', () => {
     expect(sitemap).toContain('TEMPLATE_REVIEWED_LOCS');
   });
 });
+
+describe('OpenSEO audit 2026-12-31 title/meta trims', () => {
+  it('migration 0026 keeps rendered blog titles <=60 and metas <=160', () => {
+    const sql = read('migrations/0026_openseo_title_meta_trim.sql');
+    const titles = [...sql.matchAll(/seo_title = '([^']+)'/g)].map((m) => m[1] ?? '');
+    expect(titles).toHaveLength(6);
+    for (const t of titles) expect(t.length + ' — تهران لیزر'.length).toBeLessThanOrEqual(60);
+    const metas = [...sql.matchAll(/seo_description = '([^']+)'/g)].map((m) => m[1] ?? '');
+    expect(metas).toHaveLength(2);
+    for (const m of metas) expect(m.length).toBeLessThanOrEqual(160);
+  });
+});
