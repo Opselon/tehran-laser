@@ -159,6 +159,15 @@ describe('no absolute medical claims in public copy', () => {
     expect(mig).toContain('۶۵۰٬۰۰۰');
     expect(mig).not.toContain('بدون درد');
   });
+
+  it('migration 0025 adds cheap full-body Tehran guide, honest framing', () => {
+    const mig = read('migrations/0025_blog_cheap_full_body_tehran.sql');
+    expect(mig).toContain('cheap-full-body-laser-tehran-guide');
+    expect(mig).toContain('لیزر کل بدن ارزان در تهران');
+    expect(mig).toContain('۲٬۵۳۳٬۰۰۰');
+    expect(mig).toContain('۲٬۹۶۶٬۵۰۰');
+    expect(mig).not.toContain('بدون درد');
+  });
 });
 
 describe('zone-specific service content and internal linking', () => {
@@ -195,7 +204,7 @@ describe('zone-specific service content and internal linking', () => {
     }
   });
 
-  it('guide links point at the eight real articles with descriptive anchors', () => {
+  it('guide links point at the nine real articles with descriptive anchors', () => {
     expect(SERVICE_GUIDE_LINKS.map((g) => g.href)).toEqual([
       '/blog/laser-hair-removal-price-guide-tehran',
       '/blog/rado-plus-vs-deka-laser-comparison',
@@ -205,6 +214,7 @@ describe('zone-specific service content and internal linking', () => {
       '/blog/full-body-laser-hair-removal-women-tehran',
       '/blog/bikini-laser-hair-removal-tehran-guide',
       '/blog/facial-laser-hair-removal-tehran-guide',
+      '/blog/cheap-full-body-laser-tehran-guide',
     ]);
     for (const g of SERVICE_GUIDE_LINKS) expect(g.label.length).toBeGreaterThan(20);
   });

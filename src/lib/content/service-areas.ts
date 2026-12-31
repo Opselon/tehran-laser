@@ -354,6 +354,10 @@ export const SERVICE_GUIDE_LINKS = [
     href: '/blog/facial-laser-hair-removal-tehran-guide',
     label: 'لیزر موهای زائد صورت در تهران؛ تعرفه و نکات قیطریه',
   },
+  {
+    href: '/blog/cheap-full-body-laser-tehran-guide',
+    label: 'لیزر کل بدن ارزان در تهران؛ تعرفه واقعی و هزینه دوره',
+  },
 ] as const;
 
 export interface ServiceFaq {
