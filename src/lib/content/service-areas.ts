@@ -350,6 +350,10 @@ export const SERVICE_GUIDE_LINKS = [
     href: '/blog/bikini-laser-hair-removal-tehran-guide',
     label: 'لیزر بیکینی در تهران؛ تعرفه و نکات ناحیه حساس قیطریه',
   },
+  {
+    href: '/blog/facial-laser-hair-removal-tehran-guide',
+    label: 'لیزر موهای زائد صورت در تهران؛ تعرفه و نکات قیطریه',
+  },
 ] as const;
 
 export interface ServiceFaq {
